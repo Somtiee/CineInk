@@ -1,7 +1,7 @@
 # CINEINK — GO / NO-GO (2026-11-29)
 
 ## Verdict: **GO for submission**, conditional on three human steps
-1. **Deploy to Vercel** (docs/DEPLOYMENT.md) and run the §3 checks on the live URL.
+1. ~~Deploy to Vercel~~ **Done:** https://cineink.vercel.app, verified (see Deployment below).
 2. **Post the entry** with `@vast_ai` and `#BuiltOnVast` and submit the form at vast.ai/showcase **before 11:59 PM PT tonight** (docs/SUBMISSION.md).
 3. **Record the real Vast spend** for the Prompt 9c instances in docs/GPU_BUDGET.md.
 
@@ -66,8 +66,21 @@ Engineering is green: every test suite passes and the production build is clean.
 | Deadline Sun Nov 29, 11:59 PM PT | ⏳ |
 
 ## Unresolved / known limitations
-- Not deployed yet (user's decision to hold). `cineink.vercel.app` availability is unknown until the project is created.
 - Comic page 2 is visually thin; the illustrations can't be regenerated without another GPU session.
 - Device Kokoro is slow (~40 s/line on CPU) with a ~90 MB first download.
 - The `/studio` default sample is still the procedural Lantern story. Entry links now open the flagship instead, and three tests depend on the default.
 - Prompt 9c real spend not yet recorded.
+
+## Deployment (verified 2026-11-29)
+- **URL:** https://cineink.vercel.app (Vercel Hobby, root `apps/web`, `NEXT_PUBLIC_CINEINK_MODE=demo`, no GPU or operator variables).
+- **Repo:** https://github.com/Somtiee/CineInk (public, `main`).
+- **HTTP checks:**
+  - All pages return 200 (`/`, `/read`, `/evidence`, `/studio`, `/dashboard`, `/about`); `/library` redirects with a 307.
+  - Both MP4s are served as `video/mp4` and the PDF as `application/pdf`, at the exact local byte sizes.
+  - Clips, posters, manifests and the vendored Kokoro build all return 200.
+- **Live mode refused:** `GET /api/live/v1/capabilities` and `POST /api/live/v1/images/render` both return **503 `live_disabled`**.
+- **Browser checks:**
+  - The landing film plays at 1920×1080. No broken images and no console errors.
+  - Evidence shows 232/233 ok, **117.9 min**, $0.76, RTX 3090.
+  - `/studio?sample=sample-last-lighthouse` opens a private copy with 15/15 panels illustrated.
+  - The Reader renders the cover and pages.

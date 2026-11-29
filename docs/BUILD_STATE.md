@@ -346,7 +346,8 @@ Full report: **docs/GO_NO_GO.md**. Verdict: **GO**, pending deploy, post and for
 - **Docs added:** README (full guide), docs/DEPLOYMENT.md, docs/GPU_EVIDENCE.md, docs/SUBMISSION.md (X long post, thread, short post, YouTube title and description, checklist), docs/GO_NO_GO.md.
 - **Rules re-checked** (vast.ai/showcase): the post is the entry; it needs both `@vast_ai` and `#BuiltOnVast`, plus screenshots or video, what was built and what was reused. Individual, 18+, ≥ 1 GPU-hour Nov 4–29. Judged as of Nov 30 00:00 PT.
 - **Repo:** initialised and pushed to https://github.com/Somtiee/CineInk (`main`; the remote was empty, nothing overwritten). Large GPU run archives stay local (`.gitignore`).
-- **Tests (final):** see GO_NO_GO.md.
+- **Tests (final):** tsc, ESLint, build ✅ · unit 159 ✅ · pytest 62 passed, 1 skipped ✅ · e2e 76 passed, 5 skipped ✅ · screens 80 ✅ · npm audit 0.
+- **Deployed:** https://cineink.vercel.app (Vercel, root `apps/web`, demo mode). Verified: pages 200, films and PDF served at exact sizes, `/api/live/*` returns 503 `live_disabled`, Evidence shows 117.9 min, and the Studio deep link opens 15/15 illustrated panels.
 
 ## Prompt 9b/9c — Generate on your own device + GPU video prep (2026-11-29)
 **Why:** visitors could export comics but not make a voiced film of their own story, and the GPU was never the missing piece. Voices and MP4 now run on the visitor's device; the GPU stays for illustration and the new living-panel clips.
@@ -569,7 +570,7 @@ Full report: [services/gpu/production/SESSION_REPORT.md](../services/gpu/product
 
 ## Blockers (human, remaining)
 1. **Record the actual Vast spend** for this session's two instances (from the Vast credit balance) in docs/GPU_BUDGET.md.
-2. **Deploy to Vercel** (adult-created project + env vars) and submit the entry before **Sun Nov 29 2026, 11:59 PM PT**.
+2. ~~Deploy to Vercel~~ done (https://cineink.vercel.app). **Post the entry** (`@vast_ai` + `#BuiltOnVast`) and **submit the form** before **Sun Nov 29 2026, 11:59 PM PT** (docs/SUBMISSION.md).
 
 Earlier blockers (18+ eligibility, ≥ 1 active GPU-hour, adult-funded Vast account) are satisfied: 117.9 active GPU-minutes total (34.0 Prompt 7 + 83.9 Prompt 9c), on the adult account holder's Vast account.
 

@@ -13,12 +13,12 @@ Rules re-checked 2026-11-29 from https://vast.ai/showcase and https://vast.ai/ar
 
 ## Long X post (X Premium long-form, or use the thread below)
 
-> Replace `<DEMO_URL>` with the deployed Vercel URL before posting. Attach the vertical film (or a 30–60 s cut) plus 2–3 screenshots.
+> Replace `https://cineink.vercel.app` with the deployed Vercel URL before posting. Attach the vertical film (or a 30–60 s cut) plus 2–3 screenshots.
 
 ```
 I built CINEINK: an AI story studio that turns an original story into consistent characters, a finished comic book, a mobile webtoon and a narrated motion comic. Every GPU job is logged, and nothing cached is passed off as live. @vast_ai #BuiltOnVast
 
-▶ Try it: <DEMO_URL>
+▶ Try it: https://cineink.vercel.app
 ▶ Code: https://github.com/Somtiee/CineInk
 
 THE PROBLEM
@@ -51,7 +51,7 @@ Reused, unmodified: SDXL, IP-Adapter, OpenCLIP, Kokoro-82M, Wan2.2, Depth Anythi
 
 ## Thread version (if no long posts)
 
-1. `I built CINEINK: an AI story studio that turns an original story into consistent characters, a comic book, a mobile webtoon and a narrated motion comic. @vast_ai #BuiltOnVast 🧵 <DEMO_URL>` *(attach the vertical film)*
+1. `I built CINEINK: an AI story studio that turns an original story into consistent characters, a comic book, a mobile webtoon and a narrated motion comic. @vast_ai #BuiltOnVast 🧵 https://cineink.vercel.app` *(attach the vertical film)*
 2. `The problem: AI makes one good picture. Stories need hundreds of the same characters. CINEINK locks each character's "DNA" with a reference anchor, and conditions every panel with IP-Adapter. Same prompt and seed, only the reference changed: OpenCLIP similarity 0.496 → 0.696.` *(attach the character sheet)*
 3. `Built on @vast_ai: two RTX 3090 sessions, 117.9 active GPU-minutes, 228 logged jobs. SDXL + IP-Adapter for the art, OpenCLIP for scoring, Wan2.2 for "living panels" (moving water, clouds and light inside the illustrations).` *(attach the Evidence page screenshot)*
 4. `It's honest: every cached GPU image is labelled, failed renders are kept with reasons (53 rejected, plus one clip that put sea foam on a living-room floor), and the credits say "not character animation".`
@@ -62,7 +62,7 @@ Reused, unmodified: SDXL, IP-Adapter, OpenCLIP, Kokoro-82M, Wan2.2, Depth Anythi
 ```
 From a story to a finished comic book and a narrated motion comic, with consistent characters, on rented GPUs. Every GPU job is logged, and nothing cached is passed off as live.
 
-CINEINK 🎬 <DEMO_URL>
+CINEINK 🎬 https://cineink.vercel.app
 Code: https://github.com/Somtiee/CineInk
 @vast_ai #BuiltOnVast
 ```
@@ -75,7 +75,7 @@ Code: https://github.com/Somtiee/CineInk
 ```
 CINEINK turns an original story into consistent characters, a finished comic book, a mobile webtoon and a narrated motion comic. Built for the Vast.ai Fall 2026 Showcase. @vast_ai #BuiltOnVast
 
-▶ Try it (no GPU or sign-up needed): <DEMO_URL>
+▶ Try it (no GPU or sign-up needed): https://cineink.vercel.app
 ▶ Source code: https://github.com/Somtiee/CineInk
 
 In this video:
@@ -103,9 +103,9 @@ Not affiliated with or endorsed by Vast.ai.
 ## Final submission checklist
 
 **Before posting**
-- [ ] Code pushed to https://github.com/Somtiee/CineInk (public).
-- [ ] Vercel deployed (docs/DEPLOYMENT.md); every check in §3 passes on the live URL.
-- [ ] `<DEMO_URL>` replaced in the README and in the post text.
+- [x] Code pushed to https://github.com/Somtiee/CineInk (public).
+- [x] Vercel deployed at https://cineink.vercel.app; every check in docs/DEPLOYMENT.md §3 passed (2026-11-29).
+- [x] Demo URL (https://cineink.vercel.app) is in the README and the post text.
 - [ ] Vast spend recorded in docs/GPU_BUDGET.md; no instances left running (Vast console shows Instances (0)).
 - [ ] Media ready: `the-last-lighthouse-vertical.mp4` (or a 30–60 s cut), plus screenshots of Studio, Reader and Evidence.
 
