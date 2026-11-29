@@ -1,0 +1,5 @@
+{
+  "aspect": "16:9",
+  "fps": 24,
+  "clips": [{ "imageUrl": "/assets/panel-1.png", "audioUrl": "/assets/line-1.wav", "camera": "push-in", "durationSec": 4 }]
+}

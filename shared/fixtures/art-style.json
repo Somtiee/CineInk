@@ -1,0 +1,22 @@
+{
+  "id": "ink-lantern",
+  "name": "Cinematic Graphic Novel",
+  "positive": "cinematic graphic novel illustration, hand-inked comic art",
+  "negative": "nsfw, text, watermark, photorealistic",
+  "summary": "Hand-inked graphic novel with film lighting.",
+  "medium": "cinematic graphic novel illustration, hand-inked comic art",
+  "linework": "bold confident brush-ink contours, varied line weight, spotted blacks",
+  "texture": "subtle halftone dots in the shadows, light paper grain",
+  "lighting": "dramatic motivated key light, strong rim light",
+  "palette": [
+    "#131311",
+    "#2B3D52",
+    "#C98B4B",
+    "#F2E9DB"
+  ],
+  "paletteWords": "limited palette, desaturated cool shadows with warm lamp accents",
+  "background": "detailed environment with atmospheric perspective",
+  "composition": "cinematic framing, rule of thirds, one clear focal point",
+  "avoid": "photorealistic, photo, 3d render",
+  "validated": false
+}

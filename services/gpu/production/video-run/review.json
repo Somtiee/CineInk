@@ -1,0 +1,52 @@
+{
+  "format": "cineink-video-review@1",
+  "reviewedAt": "2026-11-29",
+  "method": "full clip watched as frame strips (0/24/48/72/96 + close crops) and per-frame luma/difference metrics (no flicker: step mean 0.19-0.55, luma range <= 2.3 of 255)",
+  "decisions": {
+    "s1-p1-seed1147": [
+      "accept",
+      "s1-p1",
+      "waves roll and retreat; cliffs and line art stable; tiny distant figures shift slightly without warping"
+    ],
+    "s5-p1-seed1147": [
+      "accept",
+      "s5-p1",
+      "clouds drift and light ripples on the water; lighthouse and boat stay solid"
+    ],
+    "s4-p1-seed1147": [
+      "accept",
+      "s4-p1",
+      "figure consistent across all frames (pose, hands, clothing); only subtle light changes"
+    ],
+    "s2-p3-seed1147": [
+      "accept",
+      "s2-p3",
+      "clouds and grass move; rock and stair fixed"
+    ],
+    "s2-p4-seed1147": [
+      "accept",
+      "s2-p4",
+      "smooth; frame-93 difference spike is a slight drift, no warp"
+    ],
+    "cover-seed1147": [
+      "accept",
+      "opening-9:16",
+      "glow and smoke billow; tower fixed"
+    ],
+    "env-lighthouse-exterior-seed1147": [
+      "accept",
+      "credits",
+      "waves break and clouds move; building holds"
+    ],
+    "env-the-last-lighthouse-seed1147": [
+      "reject",
+      null,
+      "new object: a pool of white sea foam appears on the floor of an interior (prompt described waves, the plate is a room)"
+    ],
+    "s1-p1-smoke-seed1147": [
+      "reject",
+      null,
+      "smoke test only (17 frames, 8 steps)"
+    ]
+  }
+}

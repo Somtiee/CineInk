@@ -1,0 +1,33 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+services/gpu/data/
+apps/web/test-results/
+apps/web/playwright-report/
+.vercel
+*.log
+.DS_Store
+cineink-worker.tgz
+services/gpu/production/run/
+run.tgz*
+services/gpu/production-backup/
+services/gpu/production/attempt*/
+services/gpu/production/ab-*/
+services/gpu/production/run/images/
+.cache/
+# GPU run archives and review scratch (large; evidence summaries are committed in docs/ and public/demo)
+services/gpu/production/video-run.tgz
+services/gpu/production/video-run/*.mp4
+services/gpu/production/video-run/*.png
+services/gpu/production/review/
+# local tooling
+.claude/settings.local.json
+apps/web/screenshots/
+*.tgz

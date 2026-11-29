@@ -1,0 +1,107 @@
+{
+  "format": "cineink-media@1",
+  "production": "The Last Lighthouse",
+  "createdAt": "2026-11-29T18:58:05.374Z",
+  "renderer": "Cineink render worker · Playwright Chromium + ffmpeg version 9.0.2-essentials_build-www.gyan.dev\r",
+  "items": [
+    {
+      "id": "pdf",
+      "group": "comic",
+      "label": "Comic book PDF",
+      "url": "/media/flagship/the-last-lighthouse.pdf",
+      "bytes": 5199421,
+      "sha256": "405201b27be2c896230560c91b56320251aef6122bb0f5f6360da1f5fc03e64e",
+      "details": "8 pages · 6.625×10.25 in + 3.2 mm bleed · 300 dpi JPEG 92 %"
+    },
+    {
+      "id": "cover-typeset",
+      "group": "art",
+      "label": "Typeset front cover (print)",
+      "url": "/media/flagship/cover-typeset.png",
+      "bytes": 6324645,
+      "sha256": "fe7d5a298fa8468e5a3a9fbc86cc4946b25d7fe7163d9b42f8207c20d22f0ea9",
+      "details": "2063×3151 px · 300 dpi with bleed"
+    },
+    {
+      "id": "pages",
+      "group": "comic",
+      "label": "Typeset pages (PNG ZIP)",
+      "url": "/media/flagship/pages.zip",
+      "bytes": 23675797,
+      "sha256": "54bc591b65ba6df4d46c777f6fc0996da045a383e239772c33d00b2f590a49c3",
+      "details": "8 × 1600×2476 px"
+    },
+    {
+      "id": "webtoon",
+      "group": "webcomic",
+      "label": "Vertical webcomic strips (PNG ZIP)",
+      "url": "/media/flagship/webtoon.zip",
+      "bytes": 14237896,
+      "sha256": "ed86c0a1c7aeabd55e150b9eac1b40e0194a165eccaa591b1ead88544b7eb2b5",
+      "details": "7 × 800×1160 px"
+    },
+    {
+      "id": "webtoon-first",
+      "group": "webcomic",
+      "label": "First strip (preview)",
+      "url": "/media/flagship/webtoon/01.png",
+      "bytes": 1372316,
+      "sha256": "c822183ee1a80c7bbbca179b1243d3dfff31659966640f143adf9eb1609e3527",
+      "details": "800×1160 px"
+    },
+    {
+      "id": "promo-social",
+      "group": "art",
+      "label": "Social card",
+      "url": "/media/flagship/promo-social-1200x630.png",
+      "bytes": 1317058,
+      "sha256": "5b93f7d7ccc8fe081249960fcedc66e743be53b0d2004423fabee7483ab8f0f6",
+      "details": "1200×630 px"
+    },
+    {
+      "id": "promo-poster",
+      "group": "art",
+      "label": "Poster",
+      "url": "/media/flagship/promo-poster-1080x1350.png",
+      "bytes": 1630444,
+      "sha256": "f830e5afed8bdb2c8eb9154dd82f78f2f742a8c076802531f34ab91adff17dd6",
+      "details": "1080×1350 px"
+    },
+    {
+      "id": "mp4-1080p",
+      "group": "motion",
+      "label": "Narrated motion comic · 1080p",
+      "url": "/media/flagship/the-last-lighthouse-1080p.mp4",
+      "bytes": 26181448,
+      "sha256": "31453e411fe7acf144c262118c6d0cf80afa29e49908e18b964be630c4e3c75f",
+      "details": "1920×1080 · 30 fps · 79.5 s · H.264/AAC · soft English subtitles · rendered in 413 s"
+    },
+    {
+      "id": "mp4-vertical",
+      "group": "motion",
+      "label": "Vertical social edition · 1080×1920",
+      "url": "/media/flagship/the-last-lighthouse-vertical.mp4",
+      "bytes": 26877549,
+      "sha256": "839ab992e7d52214ba4416bb69e8ef35adaa3433556b356fb5b9468d885e7666",
+      "details": "1080×1920 · 30 fps · 79.5 s · H.264/AAC · burned-in subtitles · rendered in 448 s"
+    },
+    {
+      "id": "srt",
+      "group": "motion",
+      "label": "Subtitles (SRT)",
+      "url": "/media/flagship/the-last-lighthouse.srt",
+      "bytes": 816,
+      "sha256": "41fce0adc1102cd2d216c6c36ef17f8b82814aea932a8055ce3328343f121490",
+      "details": "10 cues · timed from measured audio"
+    },
+    {
+      "id": "wav",
+      "group": "motion",
+      "label": "Narration & dialogue mix (WAV)",
+      "url": "/media/flagship/the-last-lighthouse-narration.wav",
+      "bytes": 15272142,
+      "sha256": "a0362caeb2079564ecd86a8f114fb7b1470cf510179b4ee57ed7165d48c6e480",
+      "details": "48 kHz stereo PCM · 79.5 s"
+    }
+  ]
+}

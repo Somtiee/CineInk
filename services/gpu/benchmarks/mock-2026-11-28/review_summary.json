@@ -1,0 +1,12 @@
+{
+  "label": "MOCK \u2014 pipeline test only; says nothing about model quality",
+  "source": "review.csv",
+  "counts": {
+    "baseline": {
+      "unreviewed": 9
+    },
+    "reference": {
+      "unreviewed": 9
+    }
+  }
+}

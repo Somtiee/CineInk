@@ -1,0 +1,178 @@
+{
+  "id": "proj-fixture",
+  "title": "Fixture Story",
+  "logline": "Mira climbs the bell tower at dusk.",
+  "style": {
+    "id": "ink-lantern",
+    "name": "Ink & Lantern",
+    "positive": "graphic novel illustration",
+    "negative": "nsfw, text, watermark"
+  },
+  "characters": [
+    {
+      "id": "char-mira",
+      "name": "Mira",
+      "role": "protagonist",
+      "species": "human",
+      "dna": {
+        "seed": 1234,
+        "age": "young adult",
+        "build": "wiry",
+        "face": "heart-shaped face",
+        "hair": "long black braid",
+        "eyes": "hazel",
+        "skin": "olive skin",
+        "outfit": "long weathered greatcoat",
+        "accessories": [],
+        "silhouette": "distinct readable silhouette",
+        "palette": [
+          "#2B3A55",
+          "#E8B04B",
+          "#C1432E"
+        ],
+        "expression": "determined"
+      },
+      "voice": {
+        "kokoroVoice": "af_heart",
+        "speed": 1.0,
+        "pitch": 1.0
+      },
+      "anchor": null
+    }
+  ],
+  "scenes": [
+    {
+      "id": "proj-fixture-s1",
+      "index": 0,
+      "title": "Bell Tower",
+      "location": "Bell Tower",
+      "timeOfDay": "dusk",
+      "mood": "quiet",
+      "summary": "Mira climbs the bell tower at dusk.",
+      "panels": [
+        {
+          "id": "proj-fixture-s1-p1",
+          "index": 0,
+          "shot": "establishing",
+          "camera": "pan-right",
+          "characterIds": [
+            "char-mira"
+          ],
+          "action": "Mira climbs the bell tower at dusk.",
+          "dialogue": [
+            {
+              "characterId": "char-mira",
+              "text": "The bells are silent.",
+              "kind": "speech"
+            }
+          ],
+          "durationSec": 4.5,
+          "art": {
+            "url": "/demo/fixture.png",
+            "kind": "image",
+            "width": 1024,
+            "height": 640,
+            "provenance": {
+              "source": "mock",
+              "provider": "mock",
+              "createdAt": "2026-11-27T00:00:00Z"
+            }
+          },
+          "takes": [],
+          "consistency": 0.83
+        }
+      ],
+      "environment": "weathered stone tower, open sky, quiet city below",
+      "lighting": "amber dusk light, long shadows",
+      "palette": [
+        "#2B3A55",
+        "#E8B04B"
+      ],
+      "continuity": [
+        "On-page characters: Mira"
+      ],
+      "approved": true,
+      "estimatedDurationSec": 4.5
+    }
+  ],
+  "synopsis": "Mira climbs the bell tower at dusk to find out why the bells have gone silent.",
+  "bible": {
+    "version": 1,
+    "synopsis": "Mira climbs the bell tower at dusk to find out why the bells have gone silent, and discovers a quiet mystery underneath.",
+    "audience": "all-ages",
+    "illustrationStyle": {
+      "id": "ink-lantern",
+      "name": "Ink & Lantern",
+      "positive": "graphic novel illustration",
+      "negative": "nsfw, text, watermark"
+    },
+    "characters": [
+      {
+        "id": "char-mira",
+        "name": "Mira",
+        "role": "protagonist",
+        "species": "human",
+        "dna": {
+          "seed": 1234,
+          "age": "young adult",
+          "build": "wiry",
+          "face": "heart-shaped face",
+          "hair": "long black braid",
+          "eyes": "hazel",
+          "skin": "olive skin",
+          "outfit": "long weathered greatcoat",
+          "accessories": [],
+          "silhouette": "distinct readable silhouette",
+          "palette": [
+            "#2B3A55",
+            "#E8B04B",
+            "#C1432E"
+          ],
+          "expression": "determined"
+        },
+        "voice": {
+          "kokoroVoice": "af_heart",
+          "speed": 1.0,
+          "pitch": 1.0
+        },
+        "anchor": null,
+        "lockedPhrase": "Mira, young adult, wiry, heart-shaped face, long black braid, hazel eyes, olive skin, long weathered greatcoat",
+        "continuity": [
+          "Silhouette: distinct readable silhouette",
+          "Palette: #2B3A55, #E8B04B, #C1432E"
+        ]
+      }
+    ],
+    "environments": [
+      {
+        "id": "env-bell-tower",
+        "name": "Bell Tower",
+        "summary": "A weather-worn stone bell tower overlooking the quiet city at dusk.",
+        "palette": [
+          "#2B3A55",
+          "#E8B04B",
+          "#C1432E"
+        ],
+        "lighting": "amber dusk light, long shadows",
+        "props": [
+          "rope",
+          "iron bell"
+        ]
+      }
+    ],
+    "cameraRules": [
+      "Establishing shot opens the scene."
+    ],
+    "lightingRules": [
+      "Match timeOfDay."
+    ],
+    "continuityRules": [
+      "Original characters only."
+    ],
+    "propsCatalog": [
+      "rope",
+      "iron bell"
+    ],
+    "locked": true
+  }
+}

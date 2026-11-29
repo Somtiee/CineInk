@@ -1,0 +1,143 @@
+{
+  "id": "char-mira",
+  "name": "Mira",
+  "role": "protagonist",
+  "species": "human",
+  "dna": {
+    "seed": 1234,
+    "age": "young adult",
+    "build": "wiry",
+    "face": "heart-shaped face",
+    "hair": "long black braid",
+    "eyes": "hazel",
+    "skin": "olive skin",
+    "outfit": "long weathered greatcoat",
+    "accessories": [
+      "brass bell key"
+    ],
+    "silhouette": "slim figure in a long coat",
+    "palette": [
+      "#2B3A55",
+      "#E8B04B",
+      "#C1432E"
+    ],
+    "expression": "determined"
+  },
+  "voice": {
+    "kokoroVoice": "af_heart",
+    "speed": 1.0,
+    "pitch": 1.0
+  },
+  "anchor": null,
+  "distinguishing": [
+    "thin scar through the left eyebrow"
+  ],
+  "references": [
+    {
+      "id": "ref-mira-turnaround-1",
+      "kind": "turnaround",
+      "label": "front / three-quarter / back",
+      "outfitId": null,
+      "take": 1,
+      "characterVersion": 1,
+      "status": "approved",
+      "asset": {
+        "url": "/assets/mira-anchor.png",
+        "kind": "image",
+        "width": 1344,
+        "height": 768,
+        "provenance": {
+          "source": "mock",
+          "provider": "mock",
+          "seed": 41207,
+          "createdAt": "2026-11-28T00:00:00Z"
+        }
+      },
+      "settings": {
+        "model": "stabilityai/stable-diffusion-xl-base-1.0",
+        "ipAdapter": null,
+        "ipAdapterScale": 0,
+        "seed": 41207,
+        "steps": 28,
+        "guidance": 6.5,
+        "sampler": "dpmpp_2m_karras",
+        "width": 1344,
+        "height": 768,
+        "styleId": "ink-lantern",
+        "promptHash": "9f3a1c22",
+        "compilerVersion": "cineink-compiler/1.0",
+        "referenceId": null,
+        "characterVersion": 1
+      },
+      "createdAt": "2026-11-28T00:00:00Z"
+    }
+  ],
+  "anchorReferenceId": "ref-mira-turnaround-1",
+  "outfits": [
+    {
+      "id": "outfit-storm-gear",
+      "name": "Storm gear",
+      "description": "yellow oilskin cape over the greatcoat",
+      "approved": true
+    }
+  ],
+  "activeOutfitId": null,
+  "version": 2,
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2026-11-27T10:00:00Z",
+      "note": "first look",
+      "dna": {
+        "seed": 1234,
+        "age": "young adult",
+        "build": "wiry",
+        "face": "heart-shaped face",
+        "hair": "short black bob",
+        "eyes": "hazel",
+        "skin": "olive skin",
+        "outfit": "long weathered greatcoat",
+        "accessories": [],
+        "silhouette": "slim figure in a long coat",
+        "palette": [
+          "#2B3A55",
+          "#E8B04B",
+          "#C1432E"
+        ],
+        "expression": "determined"
+      },
+      "distinguishing": [],
+      "anchorReferenceId": null
+    },
+    {
+      "version": 2,
+      "createdAt": "2026-11-28T00:00:00Z",
+      "note": "braid + scar",
+      "dna": {
+        "seed": 1234,
+        "age": "young adult",
+        "build": "wiry",
+        "face": "heart-shaped face",
+        "hair": "long black braid",
+        "eyes": "hazel",
+        "skin": "olive skin",
+        "outfit": "long weathered greatcoat",
+        "accessories": [
+          "brass bell key"
+        ],
+        "silhouette": "slim figure in a long coat",
+        "palette": [
+          "#2B3A55",
+          "#E8B04B",
+          "#C1432E"
+        ],
+        "expression": "determined"
+      },
+      "distinguishing": [
+        "thin scar through the left eyebrow"
+      ],
+      "anchorReferenceId": "ref-mira-turnaround-1"
+    }
+  ],
+  "locked": true
+}

@@ -1,0 +1,180 @@
+{
+  "tool": "PyAV 19.0.2 (libavformat 63.1.102) + pypdf",
+  "checks": {
+    "manifest": {
+      "items": 11,
+      "mismatched": [],
+      "pass": true
+    },
+    "pdf": {
+      "pages": 8,
+      "pageSizesMm": [
+        [
+          174.7,
+          266.8
+        ]
+      ],
+      "expectedMm": [
+        174.7,
+        266.8
+      ],
+      "imagesPerPage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "title": "The Last Lighthouse",
+      "author": "Cineink",
+      "producer": "Cineink + pdf-lib",
+      "encrypted": false,
+      "pass": true
+    },
+    "the-last-lighthouse-1080p.mp4": {
+      "probe": {
+        "duration": 79.542,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "title": "The Last Lighthouse",
+        "comment": "Cineink motion comic: illustrated stills with camera moves (not character animation). 7 living panels: some backgrounds gently animated with Wan2.2-TI2V-5B on a Vast.ai RTX 3090 (pre-rendered, human-reviewed). Art: SDXL + IP-Adapter on Vast.ai RTX 3090 (pre-rendered). Voices: Kokoro-82M on CPU (synthetic).",
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "fps": 30.0,
+            "frames": 2386,
+            "duration": 79.533
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 79.542
+          },
+          {
+            "type": "subtitle",
+            "codec": "mov_text",
+            "language": "eng"
+          }
+        ]
+      },
+      "sync": {
+        "cues": 10,
+        "measured": 10,
+        "onsetOffsetsMs": [
+          100,
+          100,
+          106,
+          80,
+          100,
+          78,
+          98,
+          98,
+          99,
+          78
+        ],
+        "maxAbsOffsetMs": 106,
+        "medianOffsetMs": 98.5,
+        "pass": true,
+        "method": "RMS onset of the encoded AAC track vs SRT cue start; \u00b1150 ms tolerance (Kokoro clips are trimmed to 80 ms of lead silence)"
+      },
+      "checks": {
+        "resolution": true,
+        "h264_yuv420p": true,
+        "fps30": true,
+        "aac_48k_stereo": true,
+        "av_duration_match": true,
+        "subtitles": true,
+        "sync": true,
+        "audioNotSilent": true
+      },
+      "pass": true,
+      "frames": [
+        "the-last-lighthouse-1080p-002.60s.png",
+        "the-last-lighthouse-1080p-006.00s.png",
+        "the-last-lighthouse-1080p-009.50s.png",
+        "the-last-lighthouse-1080p-020.00s.png",
+        "the-last-lighthouse-1080p-033.00s.png",
+        "the-last-lighthouse-1080p-045.00s.png",
+        "the-last-lighthouse-1080p-060.00s.png",
+        "the-last-lighthouse-1080p-076.04s.png"
+      ]
+    },
+    "the-last-lighthouse-vertical.mp4": {
+      "probe": {
+        "duration": 79.542,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "title": "The Last Lighthouse",
+        "comment": "Cineink motion comic: illustrated stills with camera moves (not character animation). 7 living panels: some backgrounds gently animated with Wan2.2-TI2V-5B on a Vast.ai RTX 3090 (pre-rendered, human-reviewed). Art: SDXL + IP-Adapter on Vast.ai RTX 3090 (pre-rendered). Voices: Kokoro-82M on CPU (synthetic).",
+        "streams": [
+          {
+            "type": "video",
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "pix_fmt": "yuv420p",
+            "fps": 30.0,
+            "frames": 2386,
+            "duration": 79.533
+          },
+          {
+            "type": "audio",
+            "codec": "aac",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 79.542
+          }
+        ]
+      },
+      "sync": {
+        "cues": 10,
+        "measured": 10,
+        "onsetOffsetsMs": [
+          100,
+          100,
+          106,
+          80,
+          100,
+          78,
+          98,
+          98,
+          99,
+          78
+        ],
+        "maxAbsOffsetMs": 106,
+        "medianOffsetMs": 98.5,
+        "pass": true,
+        "method": "RMS onset of the encoded AAC track vs SRT cue start; \u00b1150 ms tolerance (Kokoro clips are trimmed to 80 ms of lead silence)"
+      },
+      "checks": {
+        "resolution": true,
+        "h264_yuv420p": true,
+        "fps30": true,
+        "aac_48k_stereo": true,
+        "av_duration_match": true,
+        "subtitles": true,
+        "sync": true,
+        "audioNotSilent": true
+      },
+      "pass": true,
+      "frames": [
+        "the-last-lighthouse-vertical-002.60s.png",
+        "the-last-lighthouse-vertical-006.00s.png",
+        "the-last-lighthouse-vertical-009.50s.png",
+        "the-last-lighthouse-vertical-020.00s.png",
+        "the-last-lighthouse-vertical-033.00s.png",
+        "the-last-lighthouse-vertical-045.00s.png",
+        "the-last-lighthouse-vertical-060.00s.png",
+        "the-last-lighthouse-vertical-076.04s.png"
+      ]
+    }
+  },
+  "pass": true
+}

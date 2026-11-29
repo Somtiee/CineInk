@@ -1,0 +1,32 @@
+{
+  "format": "cineink-video-plan@1",
+  "production": "The Last Lighthouse",
+  "purpose": "Living panels: short image-to-video clips for environment-led shots of the motion comic. Not character animation; close-ups stay as stills.",
+  "model": { "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers", "license": "Apache-2.0" },
+  "depth_model": { "id": "depth-anything/Depth-Anything-V2-Small-hf", "license": "Apache-2.0" },
+  "defaults": { "num_frames": 97, "fps": 24, "steps": 40, "guidance": 5.0, "seed": 1147 },
+  "style": "flat graphic-novel illustration, bold ink outlines, limited muted palette, static locked-off camera, subtle natural motion only",
+  "negative": "camera movement, zoom, pan, shaking, morphing, warped faces, distorted hands, extra people, new objects, text, watermark, flicker, photorealistic, 3d render, blurry",
+  "clips": [
+    { "id": "s1-p1", "priority": 1, "image": "panel-proj-the-last-lighthouse-2hve-s1-p1-t1.png", "orientation": "landscape", "use": "shot s1-p1",
+      "prompt": "A quiet cove at low tide. Gentle waves roll in and retreat across the sand, small ripples shimmer on the water, a few clouds drift slowly. The two tiny figures in the distance stay still." },
+    { "id": "s5-p1", "priority": 2, "image": "panel-proj-the-last-lighthouse-2hve-s5-p1-t1.png", "orientation": "landscape", "use": "shot s5-p1",
+      "prompt": "Sunset over the cove. Sunlight glitters and ripples across the water, soft waves lap the rocks, thin clouds drift, the boat bobs slightly. The standing figure stays still." },
+    { "id": "env-the-last-lighthouse", "priority": 3, "image": "plate-env-the-last-lighthouse-t1.png", "orientation": "landscape", "use": "opening title (16:9)",
+      "prompt": "A lonely lighthouse on a rocky headland. Waves break softly against the rocks, sea spray, clouds drift slowly across the sky, the lamp glows faintly." },
+    { "id": "s4-p1", "priority": 4, "image": "panel-proj-the-last-lighthouse-2hve-s4-p1-t2.png", "orientation": "landscape", "use": "shot s4-p1",
+      "prompt": "Inside the lamp room at the top of a lighthouse. Warm light flickers gently, dust motes float in the air, the glass panes catch shifting reflections. The man stands still." },
+    { "id": "s2-p3", "priority": 5, "image": "panel-proj-the-last-lighthouse-2hve-s2-p3-t1.png", "orientation": "portrait", "use": "shot s2-p3",
+      "prompt": "A steep stone stair between cliffs. Grass and moss sway in the wind, golden clouds roll slowly across the sky." },
+    { "id": "s2-p4", "priority": 6, "image": "panel-proj-the-last-lighthouse-2hve-s2-p4-t1.png", "orientation": "portrait", "use": "shot s2-p4",
+      "prompt": "A long stone stair climbing a narrow canyon at sunset. Grass sways in the wind, clouds drift slowly, warm light shifts on the rocks." },
+    { "id": "cover", "priority": 7, "image": "cover2-t3.png", "orientation": "portrait", "use": "opening title (9:16)",
+      "prompt": "A lighthouse at night with a great glowing cloud behind it. The lamp glows and pulses softly, the cloud billows slowly, stars twinkle, waves wash the rocks. The two figures stay still." },
+    { "id": "env-lighthouse-exterior", "priority": 8, "image": "plate-env-lighthouse-exterior-t1.png", "orientation": "landscape", "use": "credits plate",
+      "prompt": "A weathered lighthouse by the sea. Waves roll in gently, clouds drift slowly, grass moves in the wind." },
+    { "id": "s2-p1", "priority": 9, "image": "panel-proj-the-last-lighthouse-2hve-s2-p1-t1.png", "orientation": "landscape", "use": "shot s2-p1 (experimental: figures)",
+      "prompt": "Two explorers walk slowly down a stone stair cut into a cliff. Wind moves their hair and clothes, clouds drift over the sea." },
+    { "id": "s3-p1", "priority": 10, "image": "panel-proj-the-last-lighthouse-2hve-s3-p1-t2.png", "orientation": "landscape", "use": "shot s3-p1 (experimental: figure)",
+      "prompt": "A woman stands in a doorway beside an old lighthouse, looking out to sea. Wind gently moves her hair and skirt, the sea ripples, clouds drift." }
+  ]
+}

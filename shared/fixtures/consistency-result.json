@@ -1,0 +1,5 @@
+{
+  "method": "openclip",
+  "scores": [0.86, 0.79],
+  "provenance": { "source": "gpu-live", "provider": "openclip", "model": "ViT-H-14/laion2b_s32b_b79k", "gpu": "NVIDIA GeForce RTX 3090", "seconds": 0.8, "estCostUsd": 0.00006, "createdAt": "2026-11-28T03:13:00Z" }
+}

@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* Dark is the default theme; [data-theme="light"] on <html> switches tokens. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * CINEINK design tokens — see docs/ART_DIRECTION.md
+ * Fixed brand colours never change with theme; semantic tokens do.
+ */
+@theme {
+  /* Fixed brand palette */
+  --color-ink: #131311; /* Cinema Black */
+  --color-charcoal: #24231f;
+  --color-ivory: #f4efe6;
+  --color-gold-fill: #e9b86e; /* Studio Gold (fills, never small text on ivory) */
+  --color-terracotta: #ab614b;
+  --color-sage-fill: #8b9382;
+
+  /* Semantic, theme-aware */
+  --color-canvas: var(--ci-canvas);
+  --color-surface: var(--ci-surface);
+  --color-raised: var(--ci-raised);
+  --color-line: var(--ci-line);
+  --color-fg: var(--ci-fg);
+  --color-muted: var(--ci-muted);
+  --color-accent: var(--ci-accent);
+  --color-accent-hover: var(--ci-accent-hover);
+  --color-gold: var(--ci-gold); /* gold for text/icons, AA on canvas */
+  --color-sage: var(--ci-sage);
+
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-letter: var(--font-comic), "Comic Sans MS", cursive;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ci-canvas: #131311;
+  --ci-surface: #1b1a17;
+  --ci-raised: #24231f;
+  --ci-line: #35332d;
+  --ci-fg: #f4efe6;
+  --ci-muted: #a8a397; /* 7.0:1 on canvas */
+  --ci-accent: #ab614b; /* ivory text on it: 4.6:1 */
+  --ci-accent-hover: #bd6f57;
+  --ci-gold: #e9b86e; /* 9.6:1 on canvas */
+  --ci-sage: #9ba291;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ci-canvas: #f4efe6;
+  --ci-surface: #ece5d8;
+  --ci-raised: #e2d9c8;
+  --ci-line: #cfc4b0;
+  --ci-fg: #131311;
+  --ci-muted: #5c584e; /* 6.2:1 on ivory */
+  --ci-accent: #9a5441; /* ivory text on it: 5.6:1 */
+  --ci-accent-hover: #874837;
+  --ci-gold: #7d5a1f; /* 5.9:1 on ivory */
+  --ci-sage: #566050;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--color-gold-fill);
+  color: var(--color-ink);
+}
+
+/* Display serif ships in one weight — never synthesise bold. */
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+}
+
+/* Film grain (≤4% per art direction) */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 60;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-theme="light"] .grain::after {
+  opacity: 0.05;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Component utilities ---------- */
+@utility field {
+  @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted/70 focus:border-gold focus:outline-none;
+}
+@utility label {
+  @apply mb-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+}
+@utility eyebrow {
+  @apply font-mono text-[11px] uppercase tracking-[0.22em] text-gold;
+}
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-ivory hover:bg-accent-hover;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-transparent text-fg hover:border-gold hover:text-gold;
+}
+@utility card {
+  @apply rounded-lg border border-line bg-surface;
+}
+@utility container-cine {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+}
+@utility rule {
+  @apply h-px w-full bg-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scroll reveal (see Reveal component). Visible unless JS is on and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    transition:
+      opacity 0.7s var(--ease-cine),
+      transform 0.7s var(--ease-cine);
+  }
+  .js .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Slow camera drift used by motion previews (disabled by reduced-motion above). */
+@keyframes ci-push {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+@keyframes ci-pan {
+  from {
+    transform: scale(1.15) translateX(-4%);
+  }
+  to {
+    transform: scale(1.15) translateX(4%);
+  }
+}
+@keyframes ci-rise {
+  from {
+    transform: scale(1.15) translateY(4%);
+  }
+  to {
+    transform: scale(1.15) translateY(-4%);
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}

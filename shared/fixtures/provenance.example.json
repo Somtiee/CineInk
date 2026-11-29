@@ -1,0 +1,11 @@
+{
+  "source": "gpu-cached",
+  "provider": "diffusers",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0 + h94/IP-Adapter plus_sdxl_vit-h",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "seconds": 9.4,
+  "estCostUsd": 0.0007,
+  "seed": 41207,
+  "jobId": "job-example-0001",
+  "createdAt": "2026-11-28T03:12:44Z"
+}

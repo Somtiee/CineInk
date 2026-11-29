@@ -1,0 +1,14 @@
+{
+  "jobId": "job-example-0001",
+  "kind": "image",
+  "provider": "diffusers",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "startedAt": "2026-11-28T03:12:35Z",
+  "seconds": 9.4,
+  "estCostUsd": 0.0007,
+  "ok": true,
+  "note": "FIXTURE — illustrative shape only, not a real run",
+  "vramPeakMb": 11234.5,
+  "meta": { "seed": 1234, "width": 1024, "height": 1024, "steps": 28, "ipAdapterScale": 0.6, "revision": "462165984030d82259a11f4367a4eed129e94a7b" }
+}

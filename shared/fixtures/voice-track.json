@@ -1,0 +1,22 @@
+{
+  "format": "cineink-voice-track@1",
+  "production": "FIXTURE — illustrative shape only, not a real render",
+  "sampleRate": 24000,
+  "createdAt": "2026-11-29T00:00:00Z",
+  "synthesis": { "engine": "kokoro", "model": "hexgrad/Kokoro-82M", "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987", "device": "cpu", "cpuSeconds": 1.9, "note": "fixture" },
+  "lines": [
+    {
+      "id": "scene-1-narration", "sceneId": "scene-1", "panelId": null, "lineIndex": null, "speaker": "Narrator", "characterId": null,
+      "kind": "narration", "voice": "bm_lewis", "speed": 0.92, "text": "A grey tide retreats.", "spokenText": "A grey tide retreats.",
+      "url": "/audio/example/scene-1-narration.wav", "startSec": 1.0, "durationSec": 1.8, "peaks": [0.1, 0.6, 0.4, 0.05],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "synthSeconds": 0.9
+    }
+  ],
+  "failures": [],
+  "tracks": [
+    { "id": "bed", "label": "Sea and wind bed", "kind": "bed", "url": "/audio/example/bed.wav", "startSec": 0, "durationSec": 3.8, "gainDb": -24, "license": "Original, code-synthesized (CINEINK)" }
+  ],
+  "master": { "url": "/audio/example/master.wav", "durationSec": 3.8, "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+  "srtUrl": "/audio/example/subtitles.srt",
+  "previews": { "bm_lewis": "/audio/example/preview-bm_lewis.wav" }
+}

@@ -1,0 +1,28 @@
+{
+  "slots": {
+    "hero": {
+      "file": "/demo/flagship/plate-env-lighthouse-exterior-t1.png",
+      "width": 1344,
+      "height": 768,
+      "itemId": "plate-env-lighthouse-exterior-t1",
+      "alt": "The Last Lighthouse environment illustration",
+      "production": "The Last Lighthouse",
+      "label": "Pre-rendered on Vast.ai \u2014 cached",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+      "jobId": "job-f0206332243d"
+    },
+    "cover": {
+      "file": "/demo/flagship/cover2-t3.png",
+      "width": 832,
+      "height": 1216,
+      "itemId": "cover2-t3",
+      "alt": "The Last Lighthouse cover: two explorers below a black lighthouse as its beam returns",
+      "production": "The Last Lighthouse",
+      "label": "Pre-rendered on Vast.ai \u2014 cached",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+      "jobId": "job-2cbb760bbaca"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$comment": "Model manifest for the CINEINK worker. Licences recorded in docs/REFERENCES.md. Sizes are approximate download sizes of the listed files (GB); checked by scripts/check_models.py. Revisions are the Hub commit SHAs verified 2026-11-28 via https://huggingface.co/api/models/<repo>; providers load exactly these (Kokoro's loader cannot take a revision, so it is pre-cached at this SHA and recorded).",
+  "python": {
+    "min": "3.10",
+    "max": "3.12"
+  },
+  "packages": {
+    "torch": "2.3",
+    "diffusers": "0.30",
+    "transformers": "4.44",
+    "accelerate": "0.33",
+    "open_clip_torch": "2.26",
+    "kokoro": "0.9",
+    "fastapi": "0.115",
+    "pydantic": "2.8"
+  },
+  "models": [
+    {
+      "provider": "diffusers",
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "env": "CINEINK_SDXL_MODEL",
+      "license": "CreativeML Open RAIL++-M",
+      "files": [
+        "model_index.json",
+        "unet/diffusion_pytorch_model.fp16.safetensors",
+        "text_encoder/model.fp16.safetensors",
+        "text_encoder_2/model.fp16.safetensors",
+        "vae/diffusion_pytorch_model.fp16.safetensors"
+      ],
+      "sizeGb": 7.0,
+      "vramGb": 10,
+      "needs": {
+        "diffusers": "0.30"
+      },
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+    },
+    {
+      "provider": "diffusers",
+      "repo": "h94/IP-Adapter",
+      "license": "Apache-2.0",
+      "files": [
+        "sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors",
+        "models/image_encoder/config.json",
+        "models/image_encoder/model.safetensors"
+      ],
+      "sizeGb": 3.4,
+      "vramGb": 2,
+      "needs": {
+        "diffusers": "0.30",
+        "transformers": "4.44"
+      },
+      "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+    },
+    {
+      "provider": "openclip",
+      "repo": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+      "license": "MIT",
+      "files": [
+        "open_clip_model.safetensors"
+      ],
+      "sizeGb": 3.9,
+      "vramGb": 3,
+      "needs": {
+        "open_clip_torch": "2.26"
+      },
+      "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c"
+    },
+    {
+      "provider": "kokoro",
+      "repo": "hexgrad/Kokoro-82M",
+      "license": "Apache-2.0",
+      "files": [
+        "kokoro-v1_0.pth",
+        "config.json"
+      ],
+      "sizeGb": 0.35,
+      "vramGb": 1,
+      "needs": {
+        "kokoro": "0.9"
+      },
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+    },
+    {
+      "provider": "llm",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "env": "CINEINK_LLM_MODEL",
+      "license": "Apache-2.0",
+      "files": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json"
+      ],
+      "sizeGb": 3.1,
+      "vramGb": 4,
+      "needs": {
+        "transformers": "4.44"
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  ]
+}

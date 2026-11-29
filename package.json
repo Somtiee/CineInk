@@ -1,0 +1,16 @@
+{
+  "name": "cineink",
+  "private": true,
+  "description": "Root convenience scripts — the web app lives in apps/web, the GPU worker in services/gpu.",
+  "scripts": {
+    "setup": "npm --prefix apps/web install",
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "start": "npm --prefix apps/web run start",
+    "lint": "npm --prefix apps/web run lint",
+    "test": "npm --prefix apps/web test",
+    "test:e2e": "npm --prefix apps/web run test:e2e",
+    "screens": "npm --prefix apps/web run screens",
+    "typecheck": "npm --prefix apps/web run typecheck"
+  }
+}

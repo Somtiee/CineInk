@@ -1,0 +1,121 @@
+{
+  "id": "job-fixture-0001",
+  "target": {
+    "kind": "panel",
+    "sceneId": "proj-fixture-s1",
+    "panelId": "proj-fixture-s1-p1"
+  },
+  "status": "needs-review",
+  "take": 1,
+  "request": {
+    "prompt": "medium shot, waist up, eye-level camera, 50mm lens, a young adult wiry person, long black braid, hazel eyes, olive skin, long weathered greatcoat, climbs the last steps of the bell tower, weathered stone tower, open sky",
+    "prompt2": "cinematic graphic novel illustration, hand-inked comic art, amber dusk light, long shadows, bold confident brush-ink contours, limited palette",
+    "negative": "nsfw, nude, gore, blood, text, letters, words, speech bubble, word balloon, caption, title, logo, watermark, signature, writing, duplicate character, clone, twins, multiple views, character sheet, split screen, collage, panel border, crowd",
+    "negative2": "lowres, blurry, jpeg artifacts, bad anatomy, deformed hands, extra fingers, photorealistic, 3d render",
+    "seed": 184467,
+    "width": 1344,
+    "height": 768,
+    "steps": 28,
+    "guidance": 6.5,
+    "sampler": "dpmpp_2m_karras",
+    "ipAdapterImageUrl": "/assets/mira-anchor.png",
+    "ipAdapterScale": 0.6,
+    "kind": "panel",
+    "styleId": "ink-lantern"
+  },
+  "settings": {
+    "model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "ipAdapter": "h94/IP-Adapter sdxl_models/ip-adapter-plus_sdxl_vit-h",
+    "ipAdapterScale": 0.6,
+    "seed": 184467,
+    "steps": 28,
+    "guidance": 6.5,
+    "sampler": "dpmpp_2m_karras",
+    "width": 1344,
+    "height": 768,
+    "styleId": "ink-lantern",
+    "promptHash": "9f3a1c22",
+    "compilerVersion": "cineink-compiler/1.0",
+    "referenceId": "ref-mira-turnaround-1",
+    "characterVersion": 2
+  },
+  "strategy": "single",
+  "warnings": [],
+  "result": {
+    "url": "/assets/panel-take1.png",
+    "kind": "image",
+    "width": 1344,
+    "height": 768,
+    "provenance": {
+      "source": "mock",
+      "provider": "mock",
+      "seed": 41207,
+      "createdAt": "2026-11-28T00:00:00Z"
+    }
+  },
+  "error": null,
+  "gates": [
+    {
+      "id": "storytelling",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    },
+    {
+      "id": "composition",
+      "status": "pass",
+      "by": "auto",
+      "note": ""
+    },
+    {
+      "id": "character-consistency",
+      "status": "warn",
+      "by": "auto",
+      "note": ""
+    },
+    {
+      "id": "perspective",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    },
+    {
+      "id": "anatomy",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    },
+    {
+      "id": "expression-pose",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    },
+    {
+      "id": "no-duplicates",
+      "status": "pass",
+      "by": "auto",
+      "note": ""
+    },
+    {
+      "id": "no-text",
+      "status": "pass",
+      "by": "auto",
+      "note": ""
+    },
+    {
+      "id": "no-artifacts",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    },
+    {
+      "id": "color",
+      "status": "pass",
+      "by": "reviewer",
+      "note": ""
+    }
+  ],
+  "createdAt": "2026-11-28T00:00:00Z",
+  "updatedAt": "2026-11-28T00:00:05Z"
+}

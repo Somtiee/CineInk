@@ -1,0 +1,16 @@
+{
+  "prompt": "medium shot, waist up, eye-level camera, 50mm lens, a young adult wiry person, long black braid, hazel eyes, olive skin, long weathered greatcoat, climbs the last steps of the bell tower, weathered stone tower, open sky",
+  "prompt2": "cinematic graphic novel illustration, hand-inked comic art, amber dusk light, long shadows, bold confident brush-ink contours, limited palette",
+  "negative": "nsfw, nude, gore, blood, text, letters, words, speech bubble, word balloon, caption, title, logo, watermark, signature, writing, duplicate character, clone, twins, multiple views, character sheet, split screen, collage, panel border, crowd",
+  "negative2": "lowres, blurry, jpeg artifacts, bad anatomy, deformed hands, extra fingers, photorealistic, 3d render",
+  "seed": 184467,
+  "width": 1344,
+  "height": 768,
+  "steps": 28,
+  "guidance": 6.5,
+  "sampler": "dpmpp_2m_karras",
+  "ipAdapterImageUrl": "/assets/mira-anchor.png",
+  "ipAdapterScale": 0.6,
+  "kind": "panel",
+  "styleId": "ink-lantern"
+}

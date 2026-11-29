@@ -1,0 +1,73 @@
+{
+  "note": "TEMPORARY original artwork drawn by scripts/generate-temp-art.mjs (no AI, no third-party assets). Replace each slot with a genuine CINEINK GPU render in Prompt 7 and set status to 'final' with gpu provenance.",
+  "generatedBy": "apps/web/scripts/generate-temp-art.mjs",
+  "slots": [
+    {
+      "id": "hero",
+      "file": "/art/hero-floating-city.svg",
+      "status": "temporary",
+      "usedIn": [
+        "landing hero"
+      ],
+      "aspect": "16:10",
+      "replaceWith": "SDXL 1536×960: Halloway floating city at night, paper lanterns, Wren and Ember silhouetted on a rooftop, Ink & Lantern style"
+    },
+    {
+      "id": "cover",
+      "file": "/art/cover-lantern-cartographer.svg",
+      "status": "temporary",
+      "usedIn": [
+        "landing cover",
+        "reader title page",
+        "library card"
+      ],
+      "aspect": "2:3",
+      "replaceWith": "SDXL 832×1216 cover: Wren holding a glowing map, Ember at her feet, moon, floating city; leave top 30% clear for title"
+    },
+    {
+      "id": "plate-char-wren",
+      "file": "/art/plate-char-wren.svg",
+      "status": "temporary",
+      "usedIn": [
+        "Character DNA section",
+        "studio characters"
+      ],
+      "aspect": "4:5",
+      "replaceWith": "Character reference sheet for char-wren (compileCharacterSheet) → IP-Adapter anchor"
+    },
+    {
+      "id": "plate-char-ember",
+      "file": "/art/plate-char-ember.svg",
+      "status": "temporary",
+      "usedIn": [
+        "Character DNA section",
+        "studio characters"
+      ],
+      "aspect": "4:5",
+      "replaceWith": "Character reference sheet for char-ember (compileCharacterSheet) → IP-Adapter anchor"
+    },
+    {
+      "id": "plate-char-sorrel",
+      "file": "/art/plate-char-sorrel.svg",
+      "status": "temporary",
+      "usedIn": [
+        "Character DNA section",
+        "studio characters"
+      ],
+      "aspect": "4:5",
+      "replaceWith": "Character reference sheet for char-sorrel (compileCharacterSheet) → IP-Adapter anchor"
+    },
+    {
+      "id": "panels",
+      "file": "(runtime) draftFrame.ts",
+      "status": "temporary",
+      "usedIn": [
+        "storyboard",
+        "reader",
+        "motion"
+      ],
+      "aspect": "16:10",
+      "replaceWith": "Per-panel SDXL + IP-Adapter renders registered in public/demo/manifest.json (gpu-cached provenance)"
+    }
+  ]
+}

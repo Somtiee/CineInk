@@ -1,0 +1,23 @@
+{
+  "$comment": "Benchmark config. Characters are original (Nell Varro from THE LAST LIGHTHOUSE). Settings are held identical across both conditions; only the reference changes. 3 prompts x 3 seeds x 2 conditions = 18 renders (+1 anchor). At ~8 s per 1024px SDXL image on a 24 GB GPU that is roughly 3 minutes of GPU time.",
+  "anchor": {
+    "id": "anchor",
+    "seed": 4242,
+    "prompt": "graphic novel character sheet, full body, front view, Nell Varro, salvage cartographer, woman in her mid-30s, wiry, braided dark auburn hair, storm grey eyes, freckled olive skin, long oilskin coat over cable-knit jumper, leather tool belt, plain grey background"
+  },
+  "prompts": [
+    { "id": "gallery-medium", "prompt": "graphic novel panel, medium shot, Nell Varro, salvage cartographer, braided dark auburn hair, long oilskin coat, unrolling a ragged chart on a lectern, warm lamplight" },
+    { "id": "rocks-wide", "prompt": "graphic novel panel, wide shot, Nell Varro in a long oilskin coat, chart tube over one shoulder, crossing storm-wet rocks below a black lighthouse, dusk" },
+    { "id": "stairs-close", "prompt": "graphic novel panel, close-up, Nell Varro, braided dark auburn hair, storm grey eyes, freckled, determined expression, mossy spiral stair behind her" }
+  ],
+  "seeds": [101, 202, 303],
+  "ipAdapterScale": 0.6,
+  "settings": {
+    "negative": "text, watermark, signature, extra fingers, deformed hands, photo, 3d render",
+    "width": 1024,
+    "height": 1024,
+    "steps": 28,
+    "guidance": 6.0,
+    "sampler": "dpmpp_2m_karras"
+  }
+}

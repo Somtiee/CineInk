@@ -1,0 +1,904 @@
+{
+  "assets": {
+    "ref:char-nell:pose:standing relaxed, front view": {
+      "url": "/demo/flagship/anchor-char-nell-t3.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.433,
+        "estCostUsd": 0.000626,
+        "seed": 1589569181,
+        "jobId": "job-7cfbca07c8ae",
+        "createdAt": "2026-11-29T04:14:18Z"
+      }
+    },
+    "ref:char-perch:pose:standing relaxed, front view": {
+      "url": "/demo/flagship/anchor-char-perch-t2.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.425,
+        "estCostUsd": 0.000626,
+        "seed": 1585730867,
+        "jobId": "job-74e6eeb81ed9",
+        "createdAt": "2026-11-29T04:20:34Z"
+      }
+    },
+    "cover:front": {
+      "url": "/demo/flagship/cover2-t3.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.922,
+        "estCostUsd": 0.000659,
+        "seed": 43731475,
+        "jobId": "job-2cbb760bbaca",
+        "createdAt": "2026-11-29T04:58:43Z"
+      }
+    },
+    "ref:char-nell:expression:determined": {
+      "url": "/demo/flagship/expr-char-nell-determined.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.922,
+        "estCostUsd": 0.000659,
+        "seed": 428214936,
+        "jobId": "job-d2dd4e593d27",
+        "createdAt": "2026-11-29T04:39:45Z"
+      }
+    },
+    "ref:char-nell:expression:joyful": {
+      "url": "/demo/flagship/expr-char-nell-joyful.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.015,
+        "estCostUsd": 0.000665,
+        "seed": 1367412630,
+        "jobId": "job-1398473d8422",
+        "createdAt": "2026-11-29T04:39:55Z"
+      }
+    },
+    "ref:char-nell:expression:surprised": {
+      "url": "/demo/flagship/expr-char-nell-surprised.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.051,
+        "estCostUsd": 0.000667,
+        "seed": 2122181647,
+        "jobId": "job-6d1e535365d9",
+        "createdAt": "2026-11-29T04:40:15Z"
+      }
+    },
+    "ref:char-nell:expression:wary": {
+      "url": "/demo/flagship/expr-char-nell-wary.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.103,
+        "estCostUsd": 0.000671,
+        "seed": 1850599901,
+        "jobId": "job-4979230cdba0",
+        "createdAt": "2026-11-29T04:40:05Z"
+      }
+    },
+    "ref:char-perch:expression:determined": {
+      "url": "/demo/flagship/expr-char-perch-determined.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.933,
+        "estCostUsd": 0.000659,
+        "seed": 119759362,
+        "jobId": "job-24fb79d00633",
+        "createdAt": "2026-11-29T04:41:14Z"
+      }
+    },
+    "ref:char-perch:expression:joyful": {
+      "url": "/demo/flagship/expr-char-perch-joyful.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.896,
+        "estCostUsd": 0.000657,
+        "seed": 2109927676,
+        "jobId": "job-441c87ec2c1e",
+        "createdAt": "2026-11-29T04:41:24Z"
+      }
+    },
+    "ref:char-perch:expression:surprised": {
+      "url": "/demo/flagship/expr-char-perch-surprised.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.927,
+        "estCostUsd": 0.000659,
+        "seed": 382499929,
+        "jobId": "job-ccf964363ef2",
+        "createdAt": "2026-11-29T04:41:44Z"
+      }
+    },
+    "ref:char-perch:expression:wary": {
+      "url": "/demo/flagship/expr-char-perch-wary.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.899,
+        "estCostUsd": 0.000657,
+        "seed": 1266345609,
+        "jobId": "job-16784f1a185d",
+        "createdAt": "2026-11-29T04:41:34Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s1-p1": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s1-p1-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.159,
+        "estCostUsd": 0.000674,
+        "seed": 380287399,
+        "jobId": "job-d23cd420edb2",
+        "createdAt": "2026-11-29T04:45:24Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s2-p1": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s2-p1-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.136,
+        "estCostUsd": 0.000673,
+        "seed": 848631185,
+        "jobId": "job-1bd51d7b5505",
+        "createdAt": "2026-11-29T04:45:45Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s2-p2": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s2-p2-t2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.972,
+        "estCostUsd": 0.000662,
+        "seed": 481599524,
+        "jobId": "job-4a52e784bc12",
+        "createdAt": "2026-11-29T04:46:15Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s2-p3": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s2-p3-t1.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.06,
+        "estCostUsd": 0.000668,
+        "seed": 1788536401,
+        "jobId": "job-968a46dec19f",
+        "createdAt": "2026-11-29T04:46:25Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s2-p4": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s2-p4-t1.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.997,
+        "estCostUsd": 0.000664,
+        "seed": 1653207678,
+        "jobId": "job-a821e7b24b99",
+        "createdAt": "2026-11-29T04:46:45Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s3-p1": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s3-p1-t2.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.105,
+        "estCostUsd": 0.000671,
+        "seed": 325662648,
+        "jobId": "job-2d6717cbc4ee",
+        "createdAt": "2026-11-29T04:47:15Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s3-p2": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s3-p2-t1.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.885,
+        "estCostUsd": 0.000656,
+        "seed": 2002986456,
+        "jobId": "job-eb6a04cefe2b",
+        "createdAt": "2026-11-29T04:47:25Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s3-p3": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s3-p3-t2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.969,
+        "estCostUsd": 0.000662,
+        "seed": 97953575,
+        "jobId": "job-cc22e0989a6e",
+        "createdAt": "2026-11-29T04:47:55Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s3-p4": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s3-p4-t2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.02,
+        "estCostUsd": 0.000665,
+        "seed": 1894968704,
+        "jobId": "job-e50c27f39f54",
+        "createdAt": "2026-11-29T04:48:15Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s4-p1": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s4-p1-t2.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.198,
+        "estCostUsd": 0.000677,
+        "seed": 620305651,
+        "jobId": "job-6963f9e306d2",
+        "createdAt": "2026-11-29T04:48:35Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s4-p2": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s4-p2-t2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.003,
+        "estCostUsd": 0.000664,
+        "seed": 2127463136,
+        "jobId": "job-8904715af8ff",
+        "createdAt": "2026-11-29T04:48:55Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s5-p1": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s5-p1-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.125,
+        "estCostUsd": 0.000672,
+        "seed": 827382398,
+        "jobId": "job-9a166e048e43",
+        "createdAt": "2026-11-29T04:49:05Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s5-p2": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s5-p2-t1.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.986,
+        "estCostUsd": 0.000663,
+        "seed": 900074275,
+        "jobId": "job-b60177103279",
+        "createdAt": "2026-11-29T04:49:26Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s5-p3": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s5-p3-t1-r1.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.894,
+        "estCostUsd": 0.000657,
+        "seed": 1467913804,
+        "jobId": "job-cc487a224161",
+        "createdAt": "2026-11-29T04:57:53Z"
+      }
+    },
+    "proj-the-last-lighthouse-2hve-s5-p4": {
+      "url": "/demo/flagship/panel-proj-the-last-lighthouse-2hve-s5-p4-t2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.053,
+        "estCostUsd": 0.000667,
+        "seed": 1810394204,
+        "jobId": "job-135d56cd0960",
+        "createdAt": "2026-11-29T04:50:16Z"
+      }
+    },
+    "env:env-blackcomb-cove": {
+      "url": "/demo/flagship/plate-env-blackcomb-cove-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.958,
+        "estCostUsd": 0.000661,
+        "seed": 2117255079,
+        "jobId": "job-8024d20bb1fb",
+        "createdAt": "2026-11-29T04:42:43Z"
+      }
+    },
+    "env:env-cliffside-stair": {
+      "url": "/demo/flagship/plate-env-cliffside-stair-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.979,
+        "estCostUsd": 0.000662,
+        "seed": 2142794026,
+        "jobId": "job-4657dbc39352",
+        "createdAt": "2026-11-29T04:43:03Z"
+      }
+    },
+    "env:env-cove-at-night": {
+      "url": "/demo/flagship/plate-env-cove-at-night-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.064,
+        "estCostUsd": 0.000668,
+        "seed": 699222188,
+        "jobId": "job-5c3ab9529328",
+        "createdAt": "2026-11-29T04:44:03Z"
+      }
+    },
+    "env:env-lamp-room": {
+      "url": "/demo/flagship/plate-env-lamp-room-t2.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.14,
+        "estCostUsd": 0.000673,
+        "seed": 1652745241,
+        "jobId": "job-54e2c55a80b1",
+        "createdAt": "2026-11-29T04:43:53Z"
+      }
+    },
+    "env:env-lighthouse-exterior": {
+      "url": "/demo/flagship/plate-env-lighthouse-exterior-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.051,
+        "estCostUsd": 0.000667,
+        "seed": 1437263435,
+        "jobId": "job-f0206332243d",
+        "createdAt": "2026-11-29T04:44:23Z"
+      }
+    },
+    "env:env-the-last-lighthouse": {
+      "url": "/demo/flagship/plate-env-the-last-lighthouse-t1.png",
+      "kind": "image",
+      "width": 1344,
+      "height": 768,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.109,
+        "estCostUsd": 0.000671,
+        "seed": 824671386,
+        "jobId": "job-6f68399c244c",
+        "createdAt": "2026-11-29T04:43:23Z"
+      }
+    },
+    "ref:char-nell:pose:three-quarter view": {
+      "url": "/demo/flagship/pose-char-nell-three-quarter-view.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.683,
+        "estCostUsd": 0.000643,
+        "seed": 1777149156,
+        "jobId": "job-26ed8ff782cb",
+        "createdAt": "2026-11-29T04:40:25Z"
+      }
+    },
+    "ref:char-nell:pose:walking forward": {
+      "url": "/demo/flagship/pose-char-nell-walking-forward.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.694,
+        "estCostUsd": 0.000644,
+        "seed": 1528720880,
+        "jobId": "job-8d3d8da488ae",
+        "createdAt": "2026-11-29T04:40:45Z"
+      }
+    },
+    "ref:char-perch:pose:looking back over the shoulder": {
+      "url": "/demo/flagship/pose-char-perch-looking-back-over-the-shoulder.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.644,
+        "estCostUsd": 0.00064,
+        "seed": 714727299,
+        "jobId": "job-af116a9a477d",
+        "createdAt": "2026-11-29T04:42:32Z"
+      }
+    },
+    "ref:char-perch:pose:three-quarter view": {
+      "url": "/demo/flagship/pose-char-perch-three-quarter-view.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.636,
+        "estCostUsd": 0.00064,
+        "seed": 555607191,
+        "jobId": "job-b6714ed335c5",
+        "createdAt": "2026-11-29T04:41:53Z"
+      }
+    },
+    "ref:char-perch:pose:walking forward": {
+      "url": "/demo/flagship/pose-char-perch-walking-forward.png",
+      "kind": "image",
+      "width": 832,
+      "height": 1216,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.656,
+        "estCostUsd": 0.000641,
+        "seed": 1895853096,
+        "jobId": "job-788f0cde3576",
+        "createdAt": "2026-11-29T04:42:13Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s1-p1": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s1-p1.png",
+      "kind": "image",
+      "width": 1216,
+      "height": 832,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.915,
+        "estCostUsd": 0.000658,
+        "seed": 380287399,
+        "jobId": "job-e359526b5603",
+        "createdAt": "2026-11-29T05:00:18Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s2-p1": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s2-p1.png",
+      "kind": "image",
+      "width": 1216,
+      "height": 832,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.967,
+        "estCostUsd": 0.000662,
+        "seed": 848631185,
+        "jobId": "job-04d6980611bb",
+        "createdAt": "2026-11-29T05:00:28Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s2-p3": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s2-p3.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.063,
+        "estCostUsd": 0.000668,
+        "seed": 1788536401,
+        "jobId": "job-5a85c0699935",
+        "createdAt": "2026-11-29T05:00:48Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s2-p4": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s2-p4.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.973,
+        "estCostUsd": 0.000662,
+        "seed": 1653207678,
+        "jobId": "job-6fbe2e9d1d4d",
+        "createdAt": "2026-11-29T05:00:58Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s3-p1": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s3-p1.png",
+      "kind": "image",
+      "width": 1216,
+      "height": 832,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.069,
+        "estCostUsd": 0.000668,
+        "seed": 342440267,
+        "jobId": "job-76cf1724139e",
+        "createdAt": "2026-11-29T05:01:08Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s3-p2": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s3-p2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.901,
+        "estCostUsd": 0.000657,
+        "seed": 2002986456,
+        "jobId": "job-69138a921255",
+        "createdAt": "2026-11-29T05:01:18Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s3-p3": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s3-p3.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.083,
+        "estCostUsd": 0.000669,
+        "seed": 81175956,
+        "jobId": "job-e916cc1aac83",
+        "createdAt": "2026-11-29T05:01:28Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s3-p4": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s3-p4.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.211,
+        "estCostUsd": 0.000678,
+        "seed": 1945301561,
+        "jobId": "job-4f95ca465c72",
+        "createdAt": "2026-11-29T05:01:38Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s4-p1": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s4-p1.png",
+      "kind": "image",
+      "width": 1216,
+      "height": 832,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.0,
+        "estCostUsd": 0.000664,
+        "seed": 603528032,
+        "jobId": "job-d8f10680f3d6",
+        "createdAt": "2026-11-29T05:01:48Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s5-p1": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s5-p1.png",
+      "kind": "image",
+      "width": 1216,
+      "height": 832,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.954,
+        "estCostUsd": 0.000661,
+        "seed": 827382398,
+        "jobId": "job-502dd7037bd9",
+        "createdAt": "2026-11-29T05:02:08Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s5-p2": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s5-p2.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.98,
+        "estCostUsd": 0.000663,
+        "seed": 900074275,
+        "jobId": "job-06d90af26110",
+        "createdAt": "2026-11-29T05:02:18Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s5-p3": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s5-p3.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 9.862,
+        "estCostUsd": 0.000655,
+        "seed": 601541131,
+        "jobId": "job-dde4fc4da235",
+        "createdAt": "2026-11-29T05:02:28Z"
+      }
+    },
+    "webtoon:proj-the-last-lighthouse-2hve-s5-p4": {
+      "url": "/demo/flagship/webtoon-proj-the-last-lighthouse-2hve-s5-p4.png",
+      "kind": "image",
+      "width": 896,
+      "height": 1152,
+      "durationSec": null,
+      "provenance": {
+        "source": "gpu-cached",
+        "provider": "diffusers",
+        "model": "stabilityai/stable-diffusion-xl-base-1.0@4621659 + h94/IP-Adapter@018e402 ip-adapter-plus_sdxl_vit-h",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "seconds": 10.032,
+        "estCostUsd": 0.000666,
+        "seed": 1860727061,
+        "jobId": "job-65ee20aaf0a4",
+        "createdAt": "2026-11-29T05:02:38Z"
+      }
+    }
+  }
+}

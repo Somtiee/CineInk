@@ -1,0 +1,8 @@
+{
+  "title": "Fixture Story",
+  "text": "Mira climbs the bell tower at dusk. \"The bells are silent,\" Mira said. Below, the market empties as the fog rolls in.",
+  "genre": "mystery",
+  "tone": "quiet",
+  "targetScenes": 4,
+  "cast": [{ "name": "Mira", "species": "human" }]
+}

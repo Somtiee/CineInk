@@ -1,0 +1,137 @@
+{
+  "production": "The Last Lighthouse",
+  "characters": [
+    {
+      "id": "char-nell",
+      "name": "Nell",
+      "voice": {
+        "kokoroVoice": "bf_emma",
+        "speed": 1,
+        "pitch": 1.05
+      }
+    },
+    {
+      "id": "char-perch",
+      "name": "Perch",
+      "voice": {
+        "kokoroVoice": "bm_george",
+        "speed": 0.98,
+        "pitch": 0.95
+      }
+    }
+  ],
+  "direction": {
+    "narrator": {
+      "kokoroVoice": "bm_lewis",
+      "speed": 0.92,
+      "pitch": 1
+    },
+    "lexicon": [
+      {
+        "word": "Blackcomb",
+        "say": "Black-combe"
+      },
+      {
+        "word": "Mira",
+        "say": "Meera"
+      }
+    ],
+    "gapSec": 0.55,
+    "sceneGapSec": 1.6,
+    "narrateScenes": false,
+    "ambienceGainDb": -22,
+    "musicGainDb": -30
+  },
+  "lines": [
+    {
+      "id": "proj-the-last-lighthouse-2hve-s1-p1-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s1",
+      "panelId": "proj-the-last-lighthouse-2hve-s1-p1",
+      "lineIndex": 0,
+      "characterId": null,
+      "kind": "caption",
+      "text": "A grey tide retreats and Blackcomb Cove exhales."
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s2-p1-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s2",
+      "panelId": "proj-the-last-lighthouse-2hve-s2-p1",
+      "lineIndex": 0,
+      "characterId": "char-nell",
+      "kind": "speech",
+      "text": "The maps say there was never a lighthouse here"
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s2-p1-d1",
+      "sceneId": "proj-the-last-lighthouse-2hve-s2",
+      "panelId": "proj-the-last-lighthouse-2hve-s2-p1",
+      "lineIndex": 1,
+      "characterId": "char-nell",
+      "kind": "speech",
+      "text": "Yet here are its bones."
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s2-p2-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s2",
+      "panelId": "proj-the-last-lighthouse-2hve-s2-p2",
+      "lineIndex": 0,
+      "characterId": "char-perch",
+      "kind": "speech",
+      "text": "The sea knows better than cartographers"
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s3-p1-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s3",
+      "panelId": "proj-the-last-lighthouse-2hve-s3-p1",
+      "lineIndex": 0,
+      "characterId": null,
+      "kind": "caption",
+      "text": "Inside, moss has eaten most of the stair."
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s3-p3-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s3",
+      "panelId": "proj-the-last-lighthouse-2hve-s3-p3",
+      "lineIndex": 0,
+      "characterId": "char-perch",
+      "kind": "speech",
+      "text": "A keeper lived here"
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s3-p4-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s3",
+      "panelId": "proj-the-last-lighthouse-2hve-s3-p4",
+      "lineIndex": 0,
+      "characterId": "char-nell",
+      "kind": "speech",
+      "text": "And something happened on the last page"
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s4-p1-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s4",
+      "panelId": "proj-the-last-lighthouse-2hve-s4-p1",
+      "lineIndex": 0,
+      "characterId": null,
+      "kind": "caption",
+      "text": "At the top of the tower the lamp mechanism is intact \u2014 only the prism is missing."
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s5-p1-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s5",
+      "panelId": "proj-the-last-lighthouse-2hve-s5-p1",
+      "lineIndex": 0,
+      "characterId": null,
+      "kind": "caption",
+      "text": "A beam lances out across the cove."
+    },
+    {
+      "id": "proj-the-last-lighthouse-2hve-s5-p3-d0",
+      "sceneId": "proj-the-last-lighthouse-2hve-s5",
+      "panelId": "proj-the-last-lighthouse-2hve-s5-p3",
+      "lineIndex": 0,
+      "characterId": "char-perch",
+      "kind": "speech",
+      "text": "Nothing is ever the last of anything"
+    }
+  ]
+}

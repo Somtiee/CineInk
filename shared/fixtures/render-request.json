@@ -1,0 +1,11 @@
+{
+  "prompt": "graphic novel illustration, establishing shot, Mira on a bell tower at dusk",
+  "negative": "nsfw, text, watermark",
+  "seed": 1234,
+  "width": 1024,
+  "height": 640,
+  "steps": 28,
+  "guidance": 6.5,
+  "ipAdapterImageUrl": null,
+  "ipAdapterScale": 0
+}

@@ -1,0 +1,11 @@
+{
+  "service": "cineink-gpu",
+  "version": "0.1.0",
+  "gpu": null,
+  "providers": { "story": "mock", "image": "mock", "consistency": "mock", "voice": "mock", "motion": "mock" },
+  "budgetUsd": 5.0,
+  "spentUsd": 0.0,
+  "disabled": false,
+  "disabledReason": null,
+  "limits": { "maxJobsPerHour": 120, "maxConcurrent": 1, "jobTimeoutS": 180.0, "jobsLastHour": 0 }
+}
