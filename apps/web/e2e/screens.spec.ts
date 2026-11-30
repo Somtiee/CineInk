@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES: [string, string][] = [["/", "home"], ["/studio", "studio"], ["/read", "reader"], ["/library", "library"], ["/evidence", "evidence"], ["/about", "about"]];
+const PAGES: [string, string][] = [["/", "home"], ["/studio", "studio"], ["/read", "reader"], ["/library", "library"], ["/evidence", "evidence"], ["/about", "about"], ["/connect", "connect"]];
 
 for (const theme of ["dark", "light"] as const) {
   for (const [path, name] of PAGES) {

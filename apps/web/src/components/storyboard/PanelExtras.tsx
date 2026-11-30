@@ -1,11 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { Anchor, Check, Columns2, Crop, RefreshCw, RotateCcw, Users, X } from "lucide-react";
+import { Anchor, Check, Columns2, Crop, RefreshCw, RotateCcw, Upload, Users, X } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Panel, Scene } from "@/lib/contracts";
 import { anchorFor, identitySource } from "@/lib/engines/compiler";
 import { useRenderQueue } from "@/lib/renderQueue";
 import { useStudio } from "@/lib/store";
+import { importArtwork } from "@/lib/upload";
 import { framingStyle, usePanelAsset } from "../PanelArt";
 import { ProvenanceBadge } from "../ProvenanceBadge";
 
@@ -110,9 +111,11 @@ export function FramingEditor({ scene, panel }: { scene: Scene; panel: Panel }) 
 
 /** Illustration versions: every take, side-by-side compare, choose the approved one. */
 export function TakesPanel({ scene, panel }: { scene: Scene; panel: Panel }) {
-  const { updatePanel, setModule } = useStudio();
+  const { updatePanel, setModule, setPanelArt } = useStudio();
   const { jobs, enqueuePanel } = useRenderQueue();
   const [compare, setCompare] = useState<number[]>([]);
+  const [uploadMsg, setUploadMsg] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const takes = panel.takes;
   const pending = jobs.filter((j) => j.target.kind === "panel" && j.target.panelId === panel.id && j.status === "needs-review");
   return (
@@ -121,17 +124,45 @@ export function TakesPanel({ scene, panel }: { scene: Scene; panel: Panel }) {
         <h3 id={`tk-${panel.id}`} className="label">
           Illustration versions · {takes.length} approved
         </h3>
-        <button className="btn-ghost min-h-8 px-2 text-xs" onClick={() => enqueuePanel(scene.id, panel.id)} title="Queue another take (new seed, same compiled prompt)">
-          <RefreshCw size={12} /> New take
-        </button>
+        <div className="flex gap-1.5">
+          <button className="btn-ghost min-h-8 px-2 text-xs" onClick={() => fileRef.current?.click()} title="Use your own illustration for this panel (PNG, JPEG or WebP). Stays on this device.">
+            <Upload size={12} /> Upload art
+          </button>
+          <button className="btn-ghost min-h-8 px-2 text-xs" onClick={() => enqueuePanel(scene.id, panel.id)} title="Queue another take (new seed, same compiled prompt)">
+            <RefreshCw size={12} /> New take
+          </button>
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          aria-label="Upload artwork for this panel"
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (!f) return;
+            try {
+              setPanelArt(panel.id, await importArtwork(f));
+              setUploadMsg(`Assigned “${f.name}” to this panel. It is now the panel art and a version below.`);
+            } catch (err) {
+              setUploadMsg((err as Error).message);
+            }
+          }}
+        />
       </div>
+      {uploadMsg && (
+        <p role="status" className="mt-2 text-xs text-gold">
+          {uploadMsg}
+        </p>
+      )}
       {pending.length > 0 && (
         <button className="mt-2 w-full rounded-md bg-gold-fill px-2 py-1 text-left text-xs text-ink" onClick={() => setModule("artdirector")}>
           {pending.length} take{pending.length === 1 ? "" : "s"} waiting for review in the Art Director →
         </button>
       )}
       {takes.length === 0 ? (
-        <p className="mt-2 text-xs text-muted">No approved illustration yet — the panel shows a procedural draft frame.</p>
+        <p className="mt-2 text-xs text-muted">No illustration yet: the panel shows a procedural draft frame. Upload your own art, or render one.</p>
       ) : (
         <ul className="mt-2 grid grid-cols-3 gap-2">
           {takes.map((t, i) => {

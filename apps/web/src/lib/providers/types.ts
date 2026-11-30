@@ -20,6 +20,8 @@ import type {
 export interface Availability {
   available: boolean;
   reason?: string;
+  /** True when this capability runs on a connected GPU (GPU Connect). */
+  onGpu?: boolean;
 }
 
 /**

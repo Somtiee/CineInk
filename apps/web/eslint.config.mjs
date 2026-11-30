@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party minified bundles (licensed, vendored as-is; see docs/REFERENCES.md).
+    "public/vendor/**",
   ]),
 ]);
 

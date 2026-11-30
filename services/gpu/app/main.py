@@ -10,6 +10,8 @@ Job controls (guards.py), checked before any provider runs:
 from __future__ import annotations
 
 import asyncio
+import base64
+import io
 import os
 import hmac
 import logging
@@ -29,6 +31,7 @@ from .modelstore import peak_vram_mb, reset_peak_vram
 from .providers.base import AssetStore, gpu_name
 from .registry import Registry, build
 from .safety import check_content
+from .system import system_info
 from .schemas import (
     AssetRef, Capabilities, ConsistencyRequest, ConsistencyResult, EvidenceEntry, JobLimits, MotionRequest, Provenance,
     RenderRequest, Screenplay, StoryInput, VoiceRequest,
@@ -228,6 +231,42 @@ def create_app(settings: Optional[Settings] = None, registry: Optional[Registry]
         dur, rec = await run_job("motion", reg.motion, lambda: reg.motion.render(req, imgs, auds, path))
         return AssetRef(url=url, kind="video", duration_sec=dur, provenance=prov(reg.motion, rec)).dump()
 
+    @app.get("/v1/system", dependencies=[Depends(auth)])
+    def system() -> dict:
+        """GPU Connect telemetry: nvidia-smi, torch CUDA, disk and cached weights. Read, never estimated."""
+        info = system_info(settings.data_dir, __version__, reg.names())
+        info["jobs"] = {"running": gate.running, "lastHour": gate.jobs_last_hour(), "maxConcurrent": settings.max_concurrent}
+        return info
+
+    @app.post("/v1/assets/upload", dependencies=[Depends(auth)])
+    async def upload(request: Request) -> dict:
+        """Store a user-supplied image (data URL) so it can be an IP-Adapter or consistency reference.
+        Decoded and re-encoded by Pillow as PNG: only real images under 12 MB / 4096 px are kept."""
+        body = await request.body()
+        if len(body) > 16_000_000:
+            raise HTTPException(status_code=413, detail="image too large (max 12 MB)")
+        try:
+            data_url = str((await request.json()).get("dataUrl", ""))
+            head, b64 = data_url.split(",", 1)
+            if not head.startswith("data:image/") or ";base64" not in head:
+                raise ValueError("not an image data URL")
+            raw = base64.b64decode(b64, validate=True)
+            from PIL import Image
+
+            im = Image.open(io.BytesIO(raw))
+            if im.format not in ("PNG", "JPEG", "WEBP"):
+                raise ValueError(f"unsupported format {im.format}")
+            if max(im.size) > 4096:
+                raise ValueError("image larger than 4096 px")
+            im = im.convert("RGB")
+        except HTTPException:
+            raise
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(status_code=422, detail=f"invalid image: {str(e)[:120]}") from e
+        url, path = store.new_path("png")
+        im.save(path, format="PNG")
+        return {"url": url, "kind": "image", "width": im.width, "height": im.height}
+
     @app.get("/v1/evidence", dependencies=[Depends(auth)])
     def get_evidence() -> list[dict]:
         return [e.dump() for e in evidence.entries()]
@@ -243,6 +282,9 @@ def create_app(settings: Optional[Settings] = None, registry: Optional[Registry]
 
 def _default_app() -> FastAPI:
     logging.basicConfig(level=logging.INFO)
+    from .parentwatch import start as watch_parent
+
+    watch_parent()  # GPU Connect: exit if the companion that launched us dies
     return create_app()
 
 

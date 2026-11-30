@@ -17,7 +17,12 @@ export function provenanceTitle(p: Provenance): string {
 
 export function ProvenanceBadge({ p, className = "" }: { p: Provenance; className?: string }) {
   // Reference fixtures are code-drawn stand-ins until real SDXL inference runs.
-  const l = p.provider === "cineink-fixture" ? { text: "Fixture · procedural, not AI", cls: "bg-ink/85 text-ivory/85" } : LABEL[p.source];
+  const l =
+    p.provider === "cineink-fixture"
+      ? { text: "Fixture · procedural, not AI", cls: "bg-ink/85 text-ivory/85" }
+      : p.provider === "user-upload"
+        ? { text: "Your artwork · uploaded", cls: "bg-sage-fill/90 text-ink" }
+        : LABEL[p.source];
   return (
     <span title={provenanceTitle(p)} className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${l.cls} ${className}`}>
       {l.text}

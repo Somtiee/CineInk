@@ -6,7 +6,8 @@ import type { GateResult, JobStatus } from "@/lib/contracts";
 import { DEFAULT_INFERENCE, compilePanelRender } from "@/lib/engines/compiler";
 import { QUALITY_GATES, canApprove } from "@/lib/engines/qualityGates";
 import { ART_STYLES, findStyle } from "@/lib/engines/styles";
-import { getProvider } from "@/lib/providers";
+import { useProvider } from "@/lib/providers/useProvider";
+import { GpuConnectHint } from "../connect/GpuConnectHint";
 import { useRenderQueue, type QueueJob } from "@/lib/renderQueue";
 import { buildRenderPlan } from "@/lib/renderPlan";
 import { reviewLogCSV, reviewLogRows } from "@/lib/reviewLog";
@@ -303,8 +304,8 @@ function Review({ job, onDecided, onNext, hasNext }: { job: QueueJob; onDecided(
 }
 
 export function ArtDirectorModule() {
-  const { mode, screenplay, settings } = useStudio();
-  const provider = useMemo(() => getProvider(mode), [mode]);
+  const { screenplay, settings } = useStudio();
+  const provider = useProvider();
   const { jobs, running, enqueueApprovedScenes, cancel, retry, clearFinished } = useRenderQueue();
   const [selected, setSelected] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -323,6 +324,7 @@ export function ArtDirectorModule() {
         <p className="rounded-full border border-line px-3 py-1 text-xs text-muted">{provider.availability.image.reason ?? provider.label}</p>
       </header>
 
+      <GpuConnectHint feature="Rendering" />
       <PresetPicker />
       <InferenceForm />
       <PreviewPicker />

@@ -6,7 +6,7 @@ async function noHorizontalOverflow(page: Page) {
 }
 
 // Paths that redirect to /dashboard are included so the redirect itself is exercised.
-for (const path of ["/", "/studio", "/dashboard", "/library", "/read", "/evidence", "/about"]) {
+for (const path of ["/", "/studio", "/dashboard", "/library", "/read", "/evidence", "/about", "/connect"]) {
   test(`${path} renders without errors or overflow`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));

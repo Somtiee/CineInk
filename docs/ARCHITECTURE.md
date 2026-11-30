@@ -56,3 +56,19 @@ The public site never holds the worker token. `/api/live/*` forwards only when t
 
 ## Safety
 `safety.ts`/`safety.py`: blocklist for sexual content, minors-in-unsafe-contexts, real-person names list hook, gore; applied to story text and compiled prompts before any generation. Negative prompt always includes NSFW terms.
+
+## GPU Connect (post-showcase, v0.2)
+Bring-your-own-compute. Details: `docs/GPU_CONNECT.md`, security: `docs/GPU_CONNECT_SECURITY.md`.
+```
+ Browser tab (any CineInk origin on the allowlist)
+   │  fetch http://127.0.0.1:7865  (Bearer session token, in memory only)
+   ▼
+ CINEINK Connect  services/connect  (loopback only; Host + Origin checks; pairing; limits; history)
+   ├─ managed worker:  python -m uvicorn app.main:app --host 127.0.0.1 --port <rand>  (watchdog: dies with companion)
+   ├─ attached worker: 127.0.0.1:<port>
+   └─ ssh -F none -N -L 127.0.0.1:<rand>:127.0.0.1:8000 -- <host>   (StrictHostKeyChecking=yes, own known_hosts)
+                                                    └─► worker on the user's Vast.ai instance / server
+```
+- Web: `lib/connect/{client,store,sshParse}.ts`, `lib/providers/connect.ts` (capability-gated routing, uploads references, imports results as data URLs), `components/connect/*`, page `/connect`.
+- Worker additions (0.2.0): `GET /v1/system` (nvidia-smi / torch / disk / cached weights), `POST /v1/assets/upload` (Pillow-validated), `app/parentwatch.py`.
+- Capability negotiation (`cineink_connect/features.py`): worker providers × CUDA visibility × VRAM (models.json) → ready | mock | not_enabled | no_cuda | insufficient_vram | batch_only.

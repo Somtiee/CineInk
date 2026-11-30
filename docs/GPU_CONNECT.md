@@ -1,0 +1,130 @@
+# CINEINK GPU Connect
+
+*Your compute. Your creative freedom.*
+
+> **Post-showcase release (v0.2, branch `feature/gpu-connect`, started 2026-11-30).** GPU Connect did **not** exist at the Vast.ai Fall 2026 Showcase cutoff. The submitted version is the git tag `showcase-submission-2026-11-29` (see `docs/SHOWCASE_ARCHIVE.md`).
+
+GPU Connect is **optional**. CineInk is a complete studio without a GPU. You can:
+- write a story and direct it in the browser;
+- storyboard and letter it;
+- **upload your own artwork** to any panel (Storyboard → panel → *Upload art*);
+- voice it with on-device Kokoro;
+- export PDF, PNG, WebM and MP4 on your device.
+
+GPU Connect adds model-based generation on a GPU **you** own or rent. CineInk's owner never pays for it and cannot see it.
+
+## What runs where
+
+| Where | What | What it holds |
+|---|---|---|
+| Your browser tab | The Studio. Projects live in IndexedDB on your device. | A pairing token **in memory only**, sent only to `127.0.0.1`. |
+| Your computer: **CINEINK Connect** (`services/connect`) | A loopback-only companion. It pairs tabs, starts or attaches a worker, runs OpenSSH with your key, verifies host keys, proxies **allowlisted** worker routes, enforces session limits and keeps a history. | The worker token (in memory), and its own `known_hosts` in `~/.cineink-connect/`. |
+| Your GPU machine: **CINEINK worker** (`services/gpu`) | The same FastAPI worker as the showcase: SDXL with IP-Adapter, OpenCLIP, Kokoro, LLM, FFmpeg, with its own budget guard, rate limits, timeouts, cancellation and emergency stop. | Model weights, generated files, the evidence log. |
+
+**What leaves your device:**
+- **Sent to your worker,** through your own SSH tunnel or over loopback: prompts, settings, and the reference images you use.
+- **Imported back** into your project as data URLs: the renders.
+- **Never leaves your computer:** SSH keys, SSH-agent credentials, passwords, the worker token and provider API keys. Nothing is sent to Vercel or to the project owner.
+
+```
+Browser tab ──HTTP 127.0.0.1:7865──► CINEINK Connect ──loopback──► local worker (managed or attached)
+ (Vercel or localhost)                     │
+                                           └─ ssh -L 127.0.0.1:<rand> → 127.0.0.1:8000 ─► worker on your Vast.ai / own server
+```
+
+## Connection options
+
+1. **Local GPU.** Either:
+   - *Managed*: the companion starts `services/gpu` on `127.0.0.1` with a fresh random token, and stops it when you disconnect, or if the companion itself dies (parent-process watchdog).
+   - *Attach*: point it at a worker you started yourself, with the worker's port and token.
+2. **Vast.ai.** You rent the instance **yourself**, on **your own** account, in the [Vast.ai console](https://cloud.vast.ai/) ([pricing](https://vast.ai/pricing), [docs](https://docs.vast.ai/)). The wizard asks you to confirm that you rented it, that you pay for it, and that you will stop it. CineInk never:
+   - creates accounts;
+   - buys credits;
+   - rents, renews, stops or destroys instances;
+   - touches billing.
+3. **Custom server.** Any Linux machine you control that runs the worker, reached over SSH. There is no general-purpose proxy and no server-side URL fetching: the worker is only ever reached on loopback or through your SSH forward.
+
+## Setup
+
+### 1. Companion (on the computer with your browser)
+Windows (PowerShell):
+```powershell
+git clone https://github.com/Somtiee/CineInk.git
+cd CineInk\services\connect
+py -3.11 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m cineink_connect
+```
+Linux:
+```bash
+git clone https://github.com/Somtiee/CineInk.git && cd CineInk/services/connect
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m cineink_connect
+```
+
+**Options:**
+- `--allow-origin https://<preview>.vercel.app`: allow one more exact site, such as a preview deployment. Repeatable. No wildcards.
+- `--worker-dir ../gpu` (auto-detected in the repo): enables the managed local worker.
+- `--worker-providers diffusers,openclip,kokoro,llm`: the default. Use `mock` to test without a GPU.
+- `doctor`: checks the NVIDIA driver, CUDA, PyTorch in the worker venv, FFmpeg, disk and OpenSSH.
+
+The companion prints an 8-character **pairing code**. Open **GPU Connect** in CineInk, choose an option and type the code.
+
+### 2. Worker on a local NVIDIA PC
+Follow the existing worker setup (`docs/GPU_RUNBOOK.md`):
+- create `services/gpu/.venv`;
+- install `requirements-gpu.lock.txt` (Linux, CUDA) or a CUDA build of PyTorch, then `requirements-gpu.txt`.
+
+Then use **Managed** in the wizard.
+
+### 3. Worker on Vast.ai or your own server (you run these, on that machine)
+```bash
+git clone --branch gpu-connect-v0.2.0 --depth 1 https://github.com/Somtiee/CineInk.git
+cd CineInk && git log -1 --format=%H           # compare with the commit in the release notes
+cd services/gpu && cp .env.example .env          # set CINEINK_WORKER_TOKEN (32+ random chars)
+python3 -c "import secrets;print(secrets.token_urlsafe(32))"
+less scripts/install_worker.sh                   # read it: apt ffmpeg/espeak-ng, pinned pip packages
+bash scripts/install_worker.sh
+CINEINK_PROVIDERS=diffusers,openclip,kokoro,llm .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Requirements:**
+- an Ubuntu CUDA image with Python 3.10–3.12;
+- about 25 GB of disk (the weights download on first use);
+- 16 GB+ of VRAM for SDXL, or 24 GB for everything.
+
+**Notes:**
+- The worker binds to `127.0.0.1`, so only your tunnel reaches it.
+- The tag `gpu-connect-v0.2.0` is created **when this release is published**. Until then, use `--branch feature/gpu-connect`.
+- CineInk never runs anything on your server. There is no curl-to-shell and no remote installer: you run the pinned, reviewable script yourself.
+
+Then, in the wizard:
+1. Paste the SSH command (only host, port and user are read; nothing is run) or type them in.
+2. Read the host key.
+3. Compare its fingerprint with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, run on the instance itself.
+4. Trust the key and connect.
+
+## After connecting
+- **Studio**:
+  - Storyboard and Art Director renders, consistency scoring and LLM story direction go to your worker when it can run them;
+  - each feature falls back to the labelled in-browser engine otherwise;
+  - results are imported into the project, so disconnecting loses nothing.
+- **Dashboard** (`/connect`):
+  - read from the worker: GPU name and count, VRAM used/total, utilization, driver and CUDA, PyTorch, worker version, free disk, cached weights;
+  - per-feature readiness;
+  - the session's jobs (completed, failed, cancelled, active) and the Studio queue depth;
+  - session time, history, cancel, disconnect, unpair.
+- **Limits** (per pairing):
+  - max generations (default 200);
+  - optional *estimated* budget = your $/h × time connected. This is CineInk's estimate, **not a provider cap**.
+  - The worker's own `CINEINK_BUDGET_USD`, rate limit, concurrency, timeout and emergency stop still apply.
+- **Disconnecting does not stop a rented GPU.** It keeps billing until you stop or destroy it in the provider console, and a stopped Vast.ai instance can still bill for storage. CineInk shows this reminder, and an idle warning after 10 minutes.
+
+## Features and requirements
+See `docs/GPU_CONNECT_COMPATIBILITY.md`.
+- **Wan2.2 Living Panels and Depth Anything V2** run as the worker's batch script (`scripts/produce_video.py`). They are shown with their hardware requirements but are **not Studio actions yet**.
+
+## Related
+- `docs/GPU_CONNECT_SECURITY.md`: the threat model and controls.
+- `docs/GPU_CONNECT_TROUBLESHOOTING.md`: every error code and what to do.
+- `docs/RELEASE_NOTES_GPU_CONNECT.md`

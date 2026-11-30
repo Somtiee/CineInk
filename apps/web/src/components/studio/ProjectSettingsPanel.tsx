@@ -1,6 +1,8 @@
 "use client";
 import { ART_STYLES, findStyle } from "@/lib/engines/styles";
 import type { ProjectAspect, ProjectKind } from "@/lib/db";
+import Link from "next/link";
+import { isConnected, primaryGpu, useConnect } from "@/lib/connect/store";
 import { useStudio } from "@/lib/store";
 
 const KINDS: { id: ProjectKind; label: string }[] = [
@@ -29,6 +31,7 @@ const LANGS = ["en", "es", "fr", "de", "it", "pt", "ja"];
 
 export function ProjectSettingsPanel({ onClose }: { onClose(): void }) {
   const { screenplay, settings, setSettings, setTitle, setStyle } = useStudio();
+  const gpu = useConnect((s) => (isConnected(s) ? (primaryGpu(s.connected?.system) ?? "worker without a GPU") : null));
 
   return (
     <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" onSubmit={(e) => { e.preventDefault(); onClose(); }}>
@@ -64,7 +67,16 @@ export function ProjectSettingsPanel({ onClose }: { onClose(): void }) {
           {ART_STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </label>
-      <div className="flex items-end sm:col-span-3 sm:justify-end">
+      <div className="flex flex-col gap-1 sm:col-span-2">
+        <span className="label">Compute</span>
+        <p className="field flex items-center justify-between gap-2 text-xs">
+          <span>{gpu ? `GPU Connect · ${gpu}` : "No GPU · in-browser engines"}</span>
+          <Link href="/connect" className="shrink-0 text-gold hover:underline">
+            {gpu ? "Manage" : "Connect (optional)"}
+          </Link>
+        </p>
+      </div>
+      <div className="flex items-end sm:col-span-1 sm:justify-end">
         <button type="submit" className="btn-ghost">Close</button>
       </div>
     </form>

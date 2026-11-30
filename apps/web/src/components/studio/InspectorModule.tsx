@@ -1,12 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { AlertTriangle, Check, Flag, Info, Loader2, RefreshCw, ScanEye } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Box, ContinuityCheck, Panel, Scene } from "@/lib/contracts";
 import { anchorFor, identitySource } from "@/lib/engines/compiler";
 import { bandFor, continuityFindings, needsRegeneration, regionFor, type Band } from "@/lib/engines/regions";
 import { nowIso } from "@/lib/engines/util";
-import { getProvider } from "@/lib/providers";
+import { useProvider } from "@/lib/providers/useProvider";
+import { GpuConnectHint } from "../connect/GpuConnectHint";
 import { useRenderQueue } from "@/lib/renderQueue";
 import { useStudio } from "@/lib/store";
 import { usePanelAsset } from "../PanelArt";
@@ -178,7 +179,7 @@ function AppearanceTile({ scene, panel, characterId, selected, onSelect }: { sce
 
 export function InspectorModule() {
   const { screenplay: sp, mode, updatePanel } = useStudio();
-  const provider = useMemo(() => getProvider(mode), [mode]);
+  const provider = useProvider();
   const { enqueuePanel } = useRenderQueue();
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -252,8 +253,9 @@ export function InspectorModule() {
             Each character&apos;s region is compared with their approved reference. The number is a <strong className="text-fg">similarity proxy</strong>: image embeddings do not prove identity and cannot guarantee continuity. Your verdict is what counts.
           </p>
         </div>
-        <p className="rounded-full border border-line px-3 py-1 text-xs text-muted">{mode === "demo" ? "Demo: colour-histogram heuristic on the region" : "Live: OpenCLIP ViT-H-14 on the region"}</p>
+        <p className="rounded-full border border-line px-3 py-1 text-xs text-muted">{mode !== "demo" || provider.availability.consistency.onGpu ? "OpenCLIP ViT-H-14 on the region" : "Colour-histogram heuristic on the region"}</p>
       </header>
+      <GpuConnectHint feature="OpenCLIP scoring" />
       {msg && (
         <p role="status" className="text-sm text-gold">
           {msg}

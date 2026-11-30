@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GPU Connect launch graphic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#131311; --charcoal:#24231f; --ivory:#f4efe6; --gold:#e9b86e; --terracotta:#ab614b; --sage:#8b9382; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; background: var(--ink); color: var(--ivory); font-family: "Instrument Sans", system-ui, sans-serif; overflow: hidden; position: relative; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 78% 40%, rgba(233,184,110,.14), transparent 60%), radial-gradient(900px 600px at 10% 100%, rgba(171,97,75,.18), transparent 60%); }
+  .copy { position: absolute; left: 120px; top: 150px; width: 640px; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 168px; line-height: .9; margin-top: 28px; }
+  .tag { font-family: "Instrument Serif", serif; font-style: italic; font-size: 52px; color: var(--gold); margin-top: 18px; }
+  p.lede { font-size: 26px; line-height: 1.45; color: rgba(244,239,230,.78); margin-top: 36px; }
+  ul { list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 14px; font-size: 22px; }
+  li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--sage); margin-right: 14px; vertical-align: middle; }
+  .shot { position: absolute; border-radius: 18px; overflow: hidden; border: 1px solid rgba(244,239,230,.16); box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+  .shot img { display: block; width: 100%; }
+  .a { right: 90px; top: 120px; width: 960px; transform: rotate(-1.2deg); }
+  .b { right: 300px; top: 540px; width: 720px; transform: rotate(1.4deg); }
+  .foot { position: absolute; left: 120px; bottom: 60px; width: 640px; line-height: 1.6; font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: .1em; color: rgba(244,239,230,.55); text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <section class="copy">
+    <p class="eyebrow">CineInk · post-showcase preview</p>
+    <h1>GPU Connect</h1>
+    <p class="tag">Your compute. Your creative freedom.</p>
+    <p class="lede">Bring your own GPU to CineInk (a local NVIDIA card, your own Vast.ai instance or your own server), or keep creating without one.</p>
+    <ul>
+      <li>Optional. The whole studio works without a GPU.</li>
+      <li>Loopback companion · host-key-verified SSH</li>
+      <li>Only features your GPU can really run switch on</li>
+    </ul>
+  </section>
+  <figure class="shot a"><img src="01-gpu-connect-overview.png" alt="GPU Connect onboarding" /></figure>
+  <figure class="shot b"><img src="03-connected-gpu-dashboard.png" alt="GPU Connect dashboard (real connection to a mock worker, labelled)" /></figure>
+  <div class="foot">Real app screenshots. The dashboard shows a real connection to a mock worker on a PC without a GPU (labelled).</div>
+</body>
+</html>

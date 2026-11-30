@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3123;
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: /screens\.spec\.ts/,
+  testIgnore: /(screens|connectLive)\.spec\.ts/,
   timeout: 45_000,
   retries: 0,
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },

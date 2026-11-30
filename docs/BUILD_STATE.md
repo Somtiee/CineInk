@@ -1,6 +1,6 @@
 # Build state
 
-_Last updated: 2026-11-29 (Prompt 10 — **audit GO**, README + submission kit, GitHub push; Prompt 9c — **living panels DONE**: 7 Wan2.2 clips in the flagship films, 83.9 active GPU-min this session, 117.9 total across Prompts 7 and 9c). Prompts 1–6 = foundation, brand, dashboard, Story Director, Character DNA / Art Director, publishing._
+_Last updated: 2026-11-30 (Prompt 12 — **GPU Connect** post-showcase preview on `feature/gpu-connect`; showcase build frozen at tag `showcase-submission-2026-11-29`). Earlier: 2026-11-29 (Prompt 10 — **audit GO**, README + submission kit, GitHub push; Prompt 9c — **living panels DONE**: 7 Wan2.2 clips in the flagship films, 83.9 active GPU-min this session, 117.9 total across Prompts 7 and 9c). Prompts 1–6 = foundation, brand, dashboard, Story Director, Character DNA / Art Director, publishing._
 
 _Prompt 9 — **Motion Studio + Export Studio DONE**: comic PDF, webcomic, 1080p and vertical narrated MP4s rendered locally with FFmpeg and validated. See the Prompt 9 section._
 
@@ -332,6 +332,58 @@ The Storyboard inspector queues renders and shows the same compiled preview.
   - Contact-sheet em dash rendered as a box.
 
 
+
+## Prompt 12: GPU Connect (post-showcase, 2026-11-30, branch `feature/gpu-connect`)
+**Not part of the showcase entry.**
+- The submitted build is tagged `showcase-submission-2026-11-29` → `c5e7b88` (docs/SHOWCASE_ARCHIVE.md, which also records SHA-256 checksums of the films, evidence and demo-video renders).
+- The demo-video scripts and metadata that were uncommitted are now committed on this branch (`82b4917`).
+- Nothing is merged, pushed or deployed.
+
+**Built:**
+- **`services/connect`**, the CINEINK Connect companion (Python/FastAPI, loopback only):
+  - exact Host and Origin checks, terminal pairing codes, and in-memory hashed sessions bound to their origin;
+  - an allowlisted worker proxy with per-session asset isolation;
+  - managed or attached local workers, and SSH tunnels (argv only, `-F none`, strict host keys in its own `known_hosts`, a changed key is never replaced);
+  - capability negotiation from the VRAM figures in `models.json`;
+  - session generation limits, an estimated budget (labelled, not a cap), history, cancel, disconnect, redaction, and a `doctor` command.
+- **Worker 0.2.0:**
+  - `GET /v1/system` (nvidia-smi, torch CUDA, disk, cached weights);
+  - `POST /v1/assets/upload` (Pillow-validated);
+  - `parentwatch.py`, so managed workers exit if the companion dies. This was found as a real bug: a hard-killed companion orphaned its worker.
+- **Web:**
+  - `/connect`: onboarding with "Continue without a GPU" first, wizards (local, Vast.ai, custom), dashboard and docs links;
+  - `lib/connect/*` (client, in-memory store, SSH-paste parser);
+  - `providers/connect.ts`: only `ready` or `mock` features go to the user's worker, results are imported as data URLs, and references are uploaded first;
+  - a `useProvider` hook;
+  - contextual hints in Storyboard, Art Director and Inspector, a compute row in Project settings, and a header badge.
+  - **Manual artwork upload** per panel (`lib/upload.ts`, "Your artwork · uploaded").
+- **Fixes along the way:**
+  - the header wrapping at 1024 px after the new nav item;
+  - a Zustand selector loop (caught by the live e2e);
+  - the disconnect billing notice vanishing with the dashboard;
+  - ESLint now ignores `public/vendor/**`. The vendored Kokoro bundle was already failing lint on the submission tag.
+
+**Tests (2026-11-30, this machine: Windows 11, no NVIDIA GPU):**
+- `services/connect` pytest: **112 passed**. This includes the real companion process plus a real managed worker (render, import, disconnect), and a hard kill that the worker survives for no more than about 3 s.
+- `services/gpu` pytest: **65 passed, 1 skipped** (was 62/1; 3 new).
+- Web: `tsc` ✅ · `npm run lint` ✅ (0 problems) · vitest **173 passed** (was 159) · `next build` ✅ (`/connect` static).
+- Playwright default suite (375/768/1280): **99 passed**, run with `--grep-invert "on this device"`. The 2 on-device media specs (CPU MP4 encode and Kokoro synthesis, each built to take up to 20 min) did not finish within 7 min on this busy machine. They don't touch GPU Connect code, and their result is recorded below once they finish.
+- Playwright live (`playwright.connect.config.ts`, real companion and worker): **2 passed**.
+- `npm run screens`: **90 passed** (360/390/768/1024/1440 × dark/light, `/connect` added; 1024/1440 re-captured after the header fix).
+
+**Not verified:**
+- a real NVIDIA GPU;
+- a real Vast.ai instance or SSH host (`ssh -G` validates the arguments only);
+- the public HTTPS site reaching the companion (Chrome Local Network Access, Firefox, Safari).
+
+**Screenshots:** `artifacts/gpu-connect-launch/01–05*.png` and `06-launch-graphic-1920x1080.png`. 03 and 04 show a mock worker and are labelled on the image.
+
+**Next (needs owner approval):**
+1. Push the branch, which creates the Vercel preview.
+2. Test from the preview with `--allow-origin <preview>`.
+3. Optional, billed: a Vast test that the owner rents.
+4. Tag `gpu-connect-v0.2.0`.
+5. Merge.
 
 ## Prompt 11 — Hackathon demo video (2026-11-29/30, automated)
 Output is in `artifacts/demo-video/`. The scripts in `artifacts/demo-video/production/` are tracked; the renders and intermediates are gitignored.

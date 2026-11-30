@@ -1,20 +1,21 @@
 "use client";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, ScanEye, Trash2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CameraSchema, ShotSchema, type DialogueLine } from "@/lib/contracts";
 import { anchorFor, compilePanelRender, identitySource } from "@/lib/engines/compiler";
-import { getProvider } from "@/lib/providers";
+import { useProvider } from "@/lib/providers/useProvider";
 import { useRenderQueue } from "@/lib/renderQueue";
 import { findPanel, useStudio } from "@/lib/store";
 import { PanelArt, usePanelAsset } from "../PanelArt";
 import { CompiledPreview } from "./CompiledPreview";
+import { GpuConnectHint } from "../connect/GpuConnectHint";
 import { StoryboardBoard } from "../storyboard/StoryboardBoard";
 import { CharacterLinks, FramingEditor, TakesPanel } from "../storyboard/PanelExtras";
 
 function Inspector() {
   const { screenplay, selectedPanelId, updatePanel, movePanel, mode, settings, setModule } = useStudio();
   const { jobs, enqueuePanel } = useRenderQueue();
-  const provider = useMemo(() => getProvider(mode), [mode]);
+  const provider = useProvider();
   const found = findPanel(screenplay, selectedPanelId ?? screenplay.scenes[0].panels[0].id);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -54,12 +55,13 @@ function Inspector() {
       <PanelArt scene={scene} panel={panel} cast={screenplay.characters} className="aspect-[16/10] rounded-xl" />
       <div className="flex flex-wrap gap-2">
         <button className="btn-primary flex-1" onClick={render} title={provider.availability.image.reason}>
-          <ImagePlus size={15} /> {mode === "demo" ? "Queue render (fixture)" : "Queue GPU render"}
+          <ImagePlus size={15} /> {mode !== "demo" || provider.availability.image.onGpu ? "Queue GPU render" : "Queue render (fixture)"}
         </button>
         <button className="btn-ghost flex-1" onClick={inspect} disabled={!!busy || !compiled.focusCharacterId} title={!compiled.focusCharacterId ? "No character in this panel" : provider.availability.consistency.reason}>
           <ScanEye size={15} /> {busy === "inspect" ? "Scoring…" : "Check consistency"}
         </button>
       </div>
+      <GpuConnectHint feature="SDXL illustration" />
       {msg && (
         <p role="status" className="rounded-lg bg-raised p-2 text-xs text-gold">
           {msg}

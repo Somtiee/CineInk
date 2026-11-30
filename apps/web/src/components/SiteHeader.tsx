@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/studio", label: "Studio" },
   { href: "/read", label: "Reader" },
+  { href: "/connect", label: "GPU Connect" },
   { href: "/evidence", label: "GPU Evidence" },
   { href: "/about", label: "About" },
 ];
@@ -40,10 +41,10 @@ export function SiteHeader() {
                 key={n.href}
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm transition hover:text-fg ${active ? "text-fg" : "text-muted"}`}
+                className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition hover:text-fg xl:px-3.5 ${active ? "text-fg" : "text-muted"}`}
               >
                 {n.label}
-                {active && <span aria-hidden className="absolute inset-x-3.5 -bottom-[17px] h-px bg-gold" />}
+                {active && <span aria-hidden className="absolute inset-x-2.5 -bottom-[17px] h-px bg-gold xl:inset-x-3.5" />}
               </Link>
             );
           })}
@@ -51,7 +52,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ModeBadge />
           <ThemeToggle />
-          <Link href="/dashboard" className="btn-primary hidden min-h-9 px-4 sm:inline-flex">
+          <Link href="/dashboard" className="btn-primary hidden min-h-9 whitespace-nowrap px-4 sm:inline-flex lg:hidden xl:inline-flex">
             Enter Studio <ArrowUpRight size={15} />
           </Link>
           <button
