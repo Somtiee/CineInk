@@ -1,0 +1,31 @@
+1
+00:00:01,000 --> 00:00:04,445
+What if a story could become an entire visual production…
+
+2
+00:00:04,545 --> 00:00:07,176
+without losing the characters that make it yours?
+
+3
+00:00:07,426 --> 00:00:10,857
+This is CineInk. From imagination, to motion.
+
+4
+00:00:12,207 --> 00:00:17,791
+Every later panel uses the anchor as a visual reference, with SDXL and IP-Adapter,
+
+5
+00:00:17,831 --> 00:00:22,676
+so Nell and Perch stay themselves, from the beach to the lamp room.
+
+6
+00:00:23,326 --> 00:00:27,695
+Read it full screen, scroll it as a vertical webcomic on your phone,
+
+7
+00:00:27,735 --> 00:00:29,800
+or export a print-ready PDF.
+
+8
+00:00:45,000 --> 00:00:47,968
+CineInk. From imagination to motion.

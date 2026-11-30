@@ -1,0 +1,1147 @@
+{
+ "title": "CINEINK — From imagination to motion. Hackathon demo (Vast Fall 2026 Showcase)",
+ "generatedAt": "2026-11-30T00:13:56+0100",
+ "deliverables": [
+  {
+   "file": "cineink-hackathon-demo-1080p.mp4",
+   "kind": "main video",
+   "bytes": 144333687,
+   "MB": 144.33,
+   "sha256": "330ec283fe8619c41d7b9d5fa900e7167bb6f16a80d445734a3ee65a7b29ecd7",
+   "probe": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSec": 196.421,
+    "streams": [
+     {
+      "type": "video",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "profile": "High",
+      "frames": 5892,
+      "color_space": "1",
+      "color_range": "1"
+     },
+     {
+      "type": "audio",
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "layout": "stereo"
+     }
+    ]
+   },
+   "decode": {
+    "ok": true,
+    "errors": ""
+   },
+   "loudness": {
+    "integratedLUFS": -16.09,
+    "truePeakDBTP": -1.42,
+    "LRA": 3.5
+   },
+   "frames": [
+    "production/frames/qa/main-001.50.jpg",
+    "production/frames/qa/main-008.00.jpg",
+    "production/frames/qa/main-015.50.jpg",
+    "production/frames/qa/main-017.46.jpg",
+    "production/frames/qa/main-029.39.jpg",
+    "production/frames/qa/main-039.35.jpg",
+    "production/frames/qa/main-050.04.jpg",
+    "production/frames/qa/main-059.17.jpg",
+    "production/frames/qa/main-072.75.jpg",
+    "production/frames/qa/main-083.81.jpg",
+    "production/frames/qa/main-098.51.jpg",
+    "production/frames/qa/main-110.31.jpg",
+    "production/frames/qa/main-120.82.jpg",
+    "production/frames/qa/main-129.83.jpg",
+    "production/frames/qa/main-145.04.jpg",
+    "production/frames/qa/main-157.17.jpg",
+    "production/frames/qa/main-171.36.jpg",
+    "production/frames/qa/main-182.82.jpg",
+    "production/frames/qa/main-190.50.jpg",
+    "production/frames/qa/main-193.42.jpg"
+   ],
+   "actStarts": {
+    "1": 0.0,
+    "2": 16.26,
+    "3": 38.15,
+    "4": 57.97,
+    "5": 82.61,
+    "6": 109.11,
+    "7": 128.63,
+    "8": 155.97,
+    "9": 181.62
+   }
+  },
+  {
+   "file": "cineink-social-teaser-1080p.mp4",
+   "kind": "social teaser 16:9",
+   "bytes": 41248178,
+   "MB": 41.25,
+   "sha256": "1112516a5f674243512af90e9b37976607cd2ddf5d60a2c198096ba2217936d2",
+   "probe": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSec": 69.591,
+    "streams": [
+     {
+      "type": "video",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "profile": "High",
+      "frames": 2087,
+      "color_space": "1",
+      "color_range": "1"
+     },
+     {
+      "type": "audio",
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "layout": "stereo"
+     }
+    ]
+   },
+   "decode": {
+    "ok": true,
+    "errors": ""
+   },
+   "loudness": {
+    "integratedLUFS": -16.17,
+    "truePeakDBTP": -1.42,
+    "LRA": 12.2
+   },
+   "frames": [
+    "production/frames/qa/teaser-001.50.jpg",
+    "production/frames/qa/teaser-017.40.jpg",
+    "production/frames/qa/teaser-034.80.jpg",
+    "production/frames/qa/teaser-052.19.jpg",
+    "production/frames/qa/teaser-067.59.jpg"
+   ]
+  },
+  {
+   "file": "cineink-social-vertical.mp4",
+   "kind": "social vertical 9:16",
+   "bytes": 30265622,
+   "MB": 30.27,
+   "sha256": "cc66100554fc6128587bbe56fca0a1f4c9af301f6df2b77688948cf001999d9c",
+   "probe": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSec": 51.718,
+    "streams": [
+     {
+      "type": "video",
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "profile": "High",
+      "frames": 1551,
+      "color_space": "1",
+      "color_range": "1"
+     },
+     {
+      "type": "audio",
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "layout": "stereo"
+     }
+    ]
+   },
+   "decode": {
+    "ok": true,
+    "errors": ""
+   },
+   "loudness": {
+    "integratedLUFS": -16.23,
+    "truePeakDBTP": -1.32,
+    "LRA": 13.4
+   },
+   "frames": [
+    "production/frames/qa/vertical-001.50.jpg",
+    "production/frames/qa/vertical-012.93.jpg",
+    "production/frames/qa/vertical-025.86.jpg",
+    "production/frames/qa/vertical-038.79.jpg",
+    "production/frames/qa/vertical-049.72.jpg"
+   ]
+  },
+  {
+   "file": "cineink-live-evidence.mp4",
+   "kind": "technical evidence reel (uncut saved outputs)",
+   "bytes": 100569222,
+   "MB": 100.57,
+   "sha256": "493b4be0028aba253a0bedfeae95e2ef7e184b2c7597981327a7102521078a9f",
+   "probe": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSec": 176.5,
+    "streams": [
+     {
+      "type": "video",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "profile": "High",
+      "frames": 5295,
+      "color_space": "1",
+      "color_range": "1"
+     },
+     {
+      "type": "audio",
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "layout": "stereo"
+     }
+    ]
+   },
+   "decode": {
+    "ok": true,
+    "errors": ""
+   },
+   "loudness": {
+    "integratedLUFS": -17.12,
+    "truePeakDBTP": -1.29,
+    "LRA": 13.1
+   },
+   "frames": [
+    "production/frames/qa/evidence-001.50.jpg",
+    "production/frames/qa/evidence-044.12.jpg",
+    "production/frames/qa/evidence-088.25.jpg",
+    "production/frames/qa/evidence-132.38.jpg",
+    "production/frames/qa/evidence-174.50.jpg"
+   ]
+  },
+  {
+   "file": "cineink-thumbnail.jpg",
+   "kind": "thumbnail",
+   "bytes": 158871,
+   "MB": 0.16,
+   "sha256": "eb5e290c4104ee4241284096a52ff4e4ed0e0cc2dc993c0aeecbea1b74805d3b",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "file": "cineink-poster.png",
+   "kind": "poster",
+   "bytes": 2895746,
+   "MB": 2.9,
+   "sha256": "7440be6b345a1cdf49ddd368827e659d5815fd6162cd467302e3d9ff99091dbf",
+   "size": [
+    1600,
+    2400
+   ]
+  },
+  {
+   "file": "cineink-subtitles.srt",
+   "kind": "subtitles (main)",
+   "bytes": 3917,
+   "MB": 0.0,
+   "sha256": "61284766e1a0760874f32fa9d2ced82e138f9b618e05524e3e22ed619b0d13f7"
+  },
+  {
+   "file": "cineink-narration.wav",
+   "kind": "narration stem (main, 48 kHz)",
+   "bytes": 56569292,
+   "MB": 56.57,
+   "sha256": "31eef52fca631c25a72ecf5f386c63a3bafde36ae885fbb58de9bed18bbac614",
+   "probe": {
+    "format": "wav",
+    "durationSec": 196.421,
+    "streams": [
+     {
+      "type": "audio",
+      "codec": "pcm_s24le",
+      "sample_rate": 48000,
+      "channels": 2,
+      "layout": "2 channels"
+     }
+    ]
+   },
+   "decode": {
+    "ok": true,
+    "errors": ""
+   },
+   "loudness": {
+    "integratedLUFS": -25.43,
+    "truePeakDBTP": -4.91,
+    "LRA": 3.8
+   }
+  },
+  {
+   "file": "cineink-narration-script.md",
+   "kind": "narration script",
+   "bytes": 5355,
+   "MB": 0.01,
+   "sha256": "8d4af60bddcace43305299e8def540bee93a6aeffb394e7907a45eb49f0dcdb6"
+  }
+ ],
+ "notProduced": {
+  "cineink-hackathon-demo-4k.mp4": "Skipped on purpose. Source panel art is 832–1344 px per side (SDXL output) and UI captures are 2880×1620, so a 4K master would be an upscale, not native 4K detail."
+ },
+ "pipeline": {
+  "capture": "Playwright (Chromium) against https://cineink.vercel.app (demo mode) at 1920×1080 @1.5x and 390×844 @3x; scripts production/capture.mjs, cards.mjs, plates.mjs, posters.mjs",
+  "composition": "production/compose.py: PIL compositing piped as raw RGB to FFmpeg 9.0.2 (imageio-ffmpeg build) libx264 High, CRF 17, preset slow, BT.709 limited range, yuv420p, 30 fps, AAC-LC 192 kb/s 48 kHz stereo, +faststart",
+  "narration": "Kokoro-82M (hexgrad/Kokoro-82M, Apache-2.0) via kokoro 0.9.4 on CPU, voice af_heart @ 0.94; 22 lines, 148.0 s of speech, 334 s CPU synthesis",
+  "music": "Original score synthesized in code (production/compose.py score(): D-minor pad, bass, plucked arpeggio, soft pulse, algorithmic reverb). No samples, no third-party music.",
+  "sfx": "Code-synthesized whooshes (filtered noise) and impacts (pitched sine). No third-party sound.",
+  "loudness": "Two-pass EBU R128 loudnorm to -16 LUFS integrated, -1.5 dBTP",
+  "fonts": "Instrument Serif, Instrument Sans, JetBrains Mono (SIL OFL), loaded from the deployed site",
+  "tools": "ffprobe is not installed on this machine; probing uses PyAV 19 (libavformat, the library behind ffprobe) plus a full FFmpeg decode pass per file"
+ },
+ "sources": {
+  "appCaptures": "production/captures/*.png — real renders of the public demo build, captured 2026-11-30",
+  "gpuArt": "apps/web/public/demo/flagship/*.png — SDXL + IP-Adapter Plus renders from the Vast.ai RTX 3090 session (2026-11-29), human-accepted; shown with 'Pre-rendered on Vast.ai — cached'",
+  "gpuClips": "services/gpu/production/video-run/*-seed1147.mp4 — raw Wan2.2-TI2V-5B outputs from the second Vast.ai RTX 3090 session; shown at real 24 fps playback speed. Each 4.04 s clip took ~620 s of GPU time to generate",
+  "benchmark": "services/gpu/production/run/benchmark/ — 12 real renders, OpenCLIP scores and review.csv",
+  "film": "apps/web/public/media/flagship/the-last-lighthouse-1080p.mp4 — the finished motion comic, rendered locally with FFmpeg (Prompt 9/9c)",
+  "evidenceLogs": "apps/web/public/demo/evidence.json (233 entries: 228 GPU jobs + 5 warm-ups, 117.9 active min), services/gpu/production/video-run/evidence.jsonl, session/production-nvidia-smi.txt"
+ },
+ "honesty": [
+  "No live GPU was running during production. GPU content is saved output from the 2026-11-29 Vast.ai sessions and is labelled as cached or saved.",
+  "No screen recording of a live GPU session exists. The evidence reel replays the raw clip files, the worker log and the nvidia-smi capture, and says so on screen.",
+  "Act 9 and the hook are labelled or obviously edited montages. No footage is sped up; Wan clips play at their native speed, and their GPU generation time is stated.",
+  "The ≈$0.76 total is the worker's estimate. $0.53 is the Vast-billed amount for session 1. The second session's bill was not recorded.",
+  "OpenCLIP similarity is described as a proxy, with human review.",
+  "Panel art is upsampled to fill 1080p frames (sources are 832–1344 px).",
+  "Not sponsored or endorsed by Vast.ai."
+ ],
+ "narration": [
+  {
+   "id": "L01",
+   "act": 1,
+   "text": "What if a story could become an entire visual production…",
+   "spokenAs": "What if a story could become an entire visual production…",
+   "dur": 3.195,
+   "cpu_s": 24.28,
+   "peak": 0.3437230885028839
+  },
+  {
+   "id": "L02",
+   "act": 1,
+   "text": "without losing the characters that make it yours?",
+   "spokenAs": "without losing the characters that make it yours?",
+   "dur": 2.381,
+   "cpu_s": 4.59,
+   "peak": 0.4227581024169922
+  },
+  {
+   "id": "L03",
+   "act": 1,
+   "text": "This is CineInk. From imagination, to motion.",
+   "spokenAs": "This is [CineInk](/sˈɪni ˈɪŋk/). From imagination, to motion.",
+   "dur": 3.181,
+   "cpu_s": 7.2,
+   "peak": 0.4903230369091034
+  },
+  {
+   "id": "L04",
+   "act": 2,
+   "text": "Image models can paint a beautiful frame. The hard part is the next one.",
+   "spokenAs": "Image models can paint a beautiful frame. The hard part, is the next one.",
+   "dur": 4.404,
+   "cpu_s": 9.92,
+   "peak": 0.4804096221923828
+  },
+  {
+   "id": "L05",
+   "act": 2,
+   "text": "Ask for the same character twice, and you often get a stranger: a new face, a new coat, a different person.",
+   "spokenAs": "Ask for the same character twice, and you often get a stranger. A new face, a new coat, a different person.",
+   "dur": 6.554,
+   "cpu_s": 16.43,
+   "peak": 0.6918244361877441
+  },
+  {
+   "id": "L06",
+   "act": 2,
+   "text": "In our own test, all six text-only renders were rejected as off-model. CineInk was built to fix that, end to end.",
+   "spokenAs": "In our own test, all six text-only renders were rejected as off-model. [CineInk](/sˈɪni ˈɪŋk/) was built to fix that, end to end.",
+   "dur": 7.935,
+   "cpu_s": 17.39,
+   "peak": 0.3947365880012512
+  },
+  {
+   "id": "L07",
+   "act": 3,
+   "text": "You start with an original story. The Story Director breaks it into scenes, shots and dialogue, with camera, mood and time of day for every panel.",
+   "spokenAs": "You start with an original story. The Story Director breaks it into scenes, shots and dialogue, with camera, mood, and time of day, for every panel.",
+   "dur": 9.277,
+   "cpu_s": 16.31,
+   "peak": 0.45661461353302
+  },
+  {
+   "id": "L08",
+   "act": 3,
+   "text": "Everything stays editable, and it all lands in a Production Bible: the cast, the locations and the rules the art must follow.",
+   "spokenAs": "Everything stays editable, and it all lands in a Production Bible. The cast, the locations, and the rules the art must follow.",
+   "dur": 7.895,
+   "cpu_s": 17.64,
+   "peak": 0.42912179231643677
+  },
+  {
+   "id": "L09",
+   "act": 4,
+   "text": "Then comes Character DNA. Each character becomes a record: build, hair, skin, outfit, palette and voice.",
+   "spokenAs": "Then comes Character D.N.A. Each character becomes a record. Build, hair, skin, outfit, palette, and voice.",
+   "dur": 7.034,
+   "cpu_s": 14.54,
+   "peak": 0.5345995426177979
+  },
+  {
+   "id": "L10",
+   "act": 4,
+   "text": "A person approves one reference image, and that anchor is locked.",
+   "spokenAs": "A person approves one reference image, and that anchor is locked.",
+   "dur": 3.83,
+   "cpu_s": 9.69,
+   "peak": 0.398433655500412
+  },
+  {
+   "id": "L11",
+   "act": 4,
+   "text": "Every later panel uses the anchor as a visual reference, with SDXL and IP-Adapter, so Nell and Perch stay themselves, from the beach to the lamp room.",
+   "spokenAs": "Every later panel uses the anchor as a visual reference, with S.D.X.L. and I.P. Adapter, so Nell and Perch stay themselves, from the beach, to the lamp room.",
+   "dur": 10.219,
+   "cpu_s": 19.51,
+   "peak": 0.6398377418518066
+  },
+  {
+   "id": "L12",
+   "act": 5,
+   "text": "Does it work? On a rented RTX 3090 we ran matched pairs: same prompt, same seed, same settings. Only the reference changed.",
+   "spokenAs": "Does it work? On a rented R.T.X. thirty-ninety, we ran matched pairs. Same prompt, same seed, same settings. Only the reference changed.",
+   "dur": 8.988,
+   "cpu_s": 18.65,
+   "peak": 0.4872950315475464
+  },
+  {
+   "id": "L13",
+   "act": 5,
+   "text": "OpenCLIP similarity to the anchor rose from 0.50 to 0.70, and the reference won all six pairs.",
+   "spokenAs": "Open clip similarity to the anchor rose from point five oh, to point seven oh, and the reference won all six pairs.",
+   "dur": 7.13,
+   "cpu_s": 14.88,
+   "peak": 0.4412726163864136
+  },
+  {
+   "id": "L14",
+   "act": 5,
+   "text": "Similarity is only a proxy, so a person reviews every panel, and only flagged panels are regenerated.",
+   "spokenAs": "Similarity is only a proxy. So a person reviews every panel, and only flagged panels are regenerated.",
+   "dur": 6.836,
+   "cpu_s": 16.34,
+   "peak": 0.5414915680885315
+  },
+  {
+   "id": "L15",
+   "act": 6,
+   "text": "Approved art flows into the Storyboard and the Comic Publisher: real page layouts, speech balloons and caption boxes, set as live type, never baked into the art.",
+   "spokenAs": "Approved art flows into the Storyboard, and the Comic Publisher. Real page layouts, speech balloons and caption boxes, set as live type, never baked into the art.",
+   "dur": 10.65,
+   "cpu_s": 18.62,
+   "peak": 0.3837032616138458
+  },
+  {
+   "id": "L16",
+   "act": 6,
+   "text": "Read it full screen, scroll it as a vertical webcomic on your phone, or export a print-ready PDF.",
+   "spokenAs": "Read it full screen, scroll it as a vertical webcomic on your phone, or export a print-ready P.D.F.",
+   "dur": 6.224,
+   "cpu_s": 12.11,
+   "peak": 0.7837809920310974
+  },
+  {
+   "id": "L17",
+   "act": 7,
+   "text": "Then the page starts to move. Kokoro gives the narrator and each character a synthetic voice.",
+   "spokenAs": "Then, the page starts to move. Kokoro gives the narrator, and each character, a synthetic voice.",
+   "dur": 5.921,
+   "cpu_s": 11.68,
+   "peak": 0.4041271507740021
+  },
+  {
+   "id": "L18",
+   "act": 7,
+   "text": "The timeline adds camera moves, transitions, subtitles and sound.",
+   "spokenAs": "The timeline adds camera moves, transitions, subtitles, and sound.",
+   "dur": 4.316,
+   "cpu_s": 8.94,
+   "peak": 0.4630756378173828
+  },
+  {
+   "id": "L19",
+   "act": 8,
+   "text": "Vast.ai did the heavy lifting. Two temporary RTX 3090 sessions logged 117.9 minutes of active GPU work: illustration, scoring, and seven living panels made with Wan 2.2.",
+   "spokenAs": "Vast dot A.I. did the heavy lifting. Two temporary R.T.X. thirty-ninety sessions logged a hundred and eighteen minutes of active G.P.U. work. Illustration, scoring, and seven living panels, made with Wan two point two.",
+   "dur": 14.593,
+   "cpu_s": 29.93,
+   "peak": 0.5283384919166565
+  },
+  {
+   "id": "L20",
+   "act": 8,
+   "text": "Each GPU was rented by the hour and destroyed afterwards. The public demo serves the saved results, labelled as cached.",
+   "spokenAs": "Each G.P.U. was rented by the hour, and destroyed afterwards. The public demo serves the saved results, labelled as cached.",
+   "dur": 8.405,
+   "cpu_s": 18.3,
+   "peak": 0.7825905680656433
+  },
+  {
+   "id": "L21",
+   "act": 9,
+   "text": "An original story. Characters that stay themselves. A finished comic, and a narrated motion comic.",
+   "spokenAs": "An original story. Characters that stay themselves. A finished comic, and a narrated motion comic.",
+   "dur": 6.285,
+   "cpu_s": 13.81,
+   "peak": 0.3503488302230835
+  },
+  {
+   "id": "L22",
+   "act": 9,
+   "text": "CineInk. From imagination to motion.",
+   "spokenAs": "[CineInk](/sˈɪni ˈɪŋk/). From imagination, to motion.",
+   "dur": 2.718,
+   "cpu_s": 13.25,
+   "peak": 0.4722653925418854
+  }
+ ],
+ "mainTimeline": {
+  "durationSec": 196.421,
+  "acts": [
+   {
+    "act": 1,
+    "start": 0.0,
+    "end": 16.257,
+    "music": 0.55
+   },
+   {
+    "act": 2,
+    "start": 16.257,
+    "end": 38.15,
+    "music": 0.4
+   },
+   {
+    "act": 3,
+    "start": 38.15,
+    "end": 57.971999999999994,
+    "music": 0.5
+   },
+   {
+    "act": 4,
+    "start": 57.971999999999994,
+    "end": 82.605,
+    "music": 0.55
+   },
+   {
+    "act": 5,
+    "start": 82.605,
+    "end": 109.10900000000001,
+    "music": 0.45
+   },
+   {
+    "act": 6,
+    "start": 109.10900000000001,
+    "end": 128.633,
+    "music": 0.6
+   },
+   {
+    "act": 7,
+    "start": 128.633,
+    "end": 155.97,
+    "music": 0.55
+   },
+   {
+    "act": 8,
+    "start": 155.97,
+    "end": 181.618,
+    "music": 0.5
+   },
+   {
+    "act": 9,
+    "start": 181.618,
+    "end": 196.421,
+    "music": 0.75
+   }
+  ],
+  "lines": [
+   {
+    "id": "L01",
+    "start": 2.6,
+    "dur": 3.195
+   },
+   {
+    "id": "L02",
+    "start": 6.695,
+    "dur": 2.381
+   },
+   {
+    "id": "L03",
+    "start": 10.876,
+    "dur": 3.181
+   },
+   {
+    "id": "L04",
+    "start": 17.557,
+    "dur": 4.404
+   },
+   {
+    "id": "L05",
+    "start": 22.311,
+    "dur": 6.554
+   },
+   {
+    "id": "L06",
+    "start": 29.765,
+    "dur": 7.935
+   },
+   {
+    "id": "L07",
+    "start": 39.45,
+    "dur": 9.277
+   },
+   {
+    "id": "L08",
+    "start": 49.627,
+    "dur": 7.895
+   },
+   {
+    "id": "L09",
+    "start": 59.272,
+    "dur": 7.034
+   },
+   {
+    "id": "L10",
+    "start": 67.206,
+    "dur": 3.83
+   },
+   {
+    "id": "L11",
+    "start": 71.936,
+    "dur": 10.219
+   },
+   {
+    "id": "L12",
+    "start": 83.905,
+    "dur": 8.988
+   },
+   {
+    "id": "L13",
+    "start": 93.793,
+    "dur": 7.13
+   },
+   {
+    "id": "L14",
+    "start": 101.823,
+    "dur": 6.836
+   },
+   {
+    "id": "L15",
+    "start": 110.409,
+    "dur": 10.65
+   },
+   {
+    "id": "L16",
+    "start": 121.959,
+    "dur": 6.224
+   },
+   {
+    "id": "L17",
+    "start": 129.933,
+    "dur": 5.921
+   },
+   {
+    "id": "L18",
+    "start": 136.754,
+    "dur": 4.316
+   },
+   {
+    "id": "L19",
+    "start": 157.27,
+    "dur": 14.593
+   },
+   {
+    "id": "L20",
+    "start": 172.763,
+    "dur": 8.405
+   },
+   {
+    "id": "L21",
+    "start": 182.018,
+    "dur": 6.285
+   },
+   {
+    "id": "L22",
+    "start": 189.503,
+    "dur": 2.718
+   }
+  ],
+  "shots": [
+   {
+    "start": 0.0,
+    "len": 2.931,
+    "act": 1,
+    "kind": "video",
+    "src": "services/gpu/production/video-run/env-lighthouse-exterior-seed1147.mp4",
+    "label": "lbl-cached"
+   },
+   {
+    "start": 2.931,
+    "len": 2.093,
+    "act": 1,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/panel-proj-the-last-lighthouse-2hve-s1-p1-t1.png",
+    "label": null
+   },
+   {
+    "start": 5.024,
+    "len": 1.675,
+    "act": 1,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/expr-char-nell-determined.png",
+    "label": null
+   },
+   {
+    "start": 6.699,
+    "len": 1.675,
+    "act": 1,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/expr-char-perch-wary.png",
+    "label": null
+   },
+   {
+    "start": 8.373,
+    "len": 2.303,
+    "act": 1,
+    "kind": "video",
+    "src": "apps/web/public/media/flagship/the-last-lighthouse-1080p.mp4",
+    "label": null
+   },
+   {
+    "start": 10.676,
+    "len": 5.581,
+    "act": 1,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/logo.png",
+    "label": null
+   },
+   {
+    "start": 16.257,
+    "len": 2.2,
+    "act": 2,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act2.png",
+    "label": null
+   },
+   {
+    "start": 18.457,
+    "len": 3.305,
+    "act": 2,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/plate-env-cove-at-night-t1.png",
+    "label": null
+   },
+   {
+    "start": 21.762,
+    "len": 7.553,
+    "act": 2,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/problem.png",
+    "label": "lbl-baseline"
+   },
+   {
+    "start": 29.315,
+    "len": 4.417,
+    "act": 2,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/problem.png",
+    "label": null
+   },
+   {
+    "start": 33.733,
+    "len": 4.417,
+    "act": 2,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/landing-hero.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 38.15,
+    "len": 2.2,
+    "act": 3,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act3.png",
+    "label": null
+   },
+   {
+    "start": 40.35,
+    "len": 2.278,
+    "act": 3,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/dashboard.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 42.628,
+    "len": 3.132,
+    "act": 3,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/landing-s01.png",
+    "label": null
+   },
+   {
+    "start": 45.76,
+    "len": 3.417,
+    "act": 3,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-screenplay.png",
+    "label": null
+   },
+   {
+    "start": 49.177,
+    "len": 3.998,
+    "act": 3,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-screenplay-2.png",
+    "label": null
+   },
+   {
+    "start": 53.175,
+    "len": 4.797,
+    "act": 3,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-production-bible.png",
+    "label": null
+   },
+   {
+    "start": 57.972,
+    "len": 2.2,
+    "act": 4,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act4.png",
+    "label": null
+   },
+   {
+    "start": 60.172,
+    "len": 3.292,
+    "act": 4,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-character-studio.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 63.464,
+    "len": 3.292,
+    "act": 4,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/dna-nell.png",
+    "label": "lbl-cached"
+   },
+   {
+    "start": 66.756,
+    "len": 2.628,
+    "act": 4,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/dna-perch.png",
+    "label": null
+   },
+   {
+    "start": 69.384,
+    "len": 2.102,
+    "act": 4,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/anchor-char-nell-t3.png",
+    "label": "lbl-anchor"
+   },
+   {
+    "start": 71.486,
+    "len": 5.824,
+    "act": 4,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/cont-nell.png",
+    "label": "lbl-cached"
+   },
+   {
+    "start": 77.31,
+    "len": 5.295,
+    "act": 4,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/cont-perch.png",
+    "label": null
+   },
+   {
+    "start": 82.605,
+    "len": 2.2,
+    "act": 5,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act5.png",
+    "label": null
+   },
+   {
+    "start": 84.805,
+    "len": 8.538,
+    "act": 5,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/compare.png",
+    "label": "lbl-bench"
+   },
+   {
+    "start": 93.343,
+    "len": 2.92,
+    "act": 5,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/compare.png",
+    "label": null
+   },
+   {
+    "start": 96.263,
+    "len": 5.11,
+    "act": 5,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/bench.png",
+    "label": null
+   },
+   {
+    "start": 101.373,
+    "len": 3.868,
+    "act": 5,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-consistency-inspector.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 105.241,
+    "len": 3.868,
+    "act": 5,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-consistency-inspector-2.png",
+    "label": null
+   },
+   {
+    "start": 109.109,
+    "len": 2.2,
+    "act": 6,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act6.png",
+    "label": null
+   },
+   {
+    "start": 111.309,
+    "len": 3.29,
+    "act": 6,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-storyboard.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 114.599,
+    "len": 3.29,
+    "act": 6,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-comic-publisher.png",
+    "label": null
+   },
+   {
+    "start": 117.89,
+    "len": 3.619,
+    "act": 6,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/reader-page-3.png",
+    "label": null
+   },
+   {
+    "start": 121.509,
+    "len": 2.211,
+    "act": 6,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/reader-page-4.png",
+    "label": null
+   },
+   {
+    "start": 123.72,
+    "len": 2.702,
+    "act": 6,
+    "kind": "mobile",
+    "src": "None",
+    "label": "lbl-mobile"
+   },
+   {
+    "start": 126.422,
+    "len": 2.211,
+    "act": 6,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-export.png",
+    "label": null
+   },
+   {
+    "start": 128.633,
+    "len": 2.2,
+    "act": 7,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act7.png",
+    "label": null
+   },
+   {
+    "start": 130.833,
+    "len": 5.471,
+    "act": 7,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-voice.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 136.304,
+    "len": 2.533,
+    "act": 7,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-motion.png",
+    "label": null
+   },
+   {
+    "start": 138.837,
+    "len": 2.533,
+    "act": 7,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-motion-2.png",
+    "label": null
+   },
+   {
+    "start": 141.37,
+    "len": 14.6,
+    "act": 7,
+    "kind": "video",
+    "src": "apps/web/public/media/flagship/the-last-lighthouse-1080p.mp4",
+    "label": "lbl-film"
+   },
+   {
+    "start": 155.97,
+    "len": 2.2,
+    "act": 8,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/act8.png",
+    "label": null
+   },
+   {
+    "start": 158.17,
+    "len": 5.091,
+    "act": 8,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/evidence.png",
+    "label": "lbl-app"
+   },
+   {
+    "start": 163.261,
+    "len": 9.052,
+    "act": 8,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/vast.png",
+    "label": null
+   },
+   {
+    "start": 172.313,
+    "len": 5.387,
+    "act": 8,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/arch.png",
+    "label": null
+   },
+   {
+    "start": 177.7,
+    "len": 3.918,
+    "act": 8,
+    "kind": "video",
+    "src": "services/gpu/production/video-run/s5-p1-seed1147.mp4",
+    "label": "lbl-clip"
+   },
+   {
+    "start": 181.618,
+    "len": 0.911,
+    "act": 9,
+    "kind": "art",
+    "src": "apps/web/public/demo/flagship/cover2-t3.png",
+    "label": "lbl-montage"
+   },
+   {
+    "start": 182.529,
+    "len": 0.911,
+    "act": 9,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/reader-page-3.png",
+    "label": null
+   },
+   {
+    "start": 183.439,
+    "len": 0.911,
+    "act": 9,
+    "kind": "plate",
+    "src": "artifacts/demo-video/production/plates/dna-nell.png",
+    "label": null
+   },
+   {
+    "start": 184.35,
+    "len": 0.911,
+    "act": 9,
+    "kind": "video",
+    "src": "apps/web/public/media/flagship/the-last-lighthouse-1080p.mp4",
+    "label": null
+   },
+   {
+    "start": 185.261,
+    "len": 0.911,
+    "act": 9,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-overview.png",
+    "label": null
+   },
+   {
+    "start": 186.171,
+    "len": 0.911,
+    "act": 9,
+    "kind": "mobile",
+    "src": "None",
+    "label": null
+   },
+   {
+    "start": 187.082,
+    "len": 0.911,
+    "act": 9,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/landing-s03.png",
+    "label": null
+   },
+   {
+    "start": 187.992,
+    "len": 0.911,
+    "act": 9,
+    "kind": "ui",
+    "src": "artifacts/demo-video/production/captures/studio-export.png",
+    "label": null
+   },
+   {
+    "start": 188.903,
+    "len": 7.518,
+    "act": 9,
+    "kind": "title",
+    "src": "artifacts/demo-video/production/cards/final.png",
+    "label": null
+   }
+  ],
+  "filmExcerpts": [
+   {
+    "start": 141.37,
+    "src_t0": 46.9,
+    "dur": 14.6
+   }
+  ]
+ }
+}

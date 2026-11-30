@@ -333,6 +333,62 @@ The Storyboard inspector queues renders and shows the same compiled preview.
 
 
 
+## Prompt 11 — Hackathon demo video (2026-11-29/30, automated)
+Output is in `artifacts/demo-video/`. The scripts in `artifacts/demo-video/production/` are tracked; the renders and intermediates are gitignored.
+
+**How it was made:**
+- **Capture:** Playwright against the live https://cineink.vercel.app at 1920×1080 @1.5x and 390×844 @3x, giving 50 captures.
+- **Brand text:** titles, labels, captions, data plates, thumbnail and poster are rendered as HTML using the site's real fonts and tokens.
+- **Narration:** 22 lines with Kokoro `af_heart` on CPU, 155 s of speech.
+- **Music and SFX:** an original score and sound effects synthesized in code.
+- **Composition:** `compose.py` composites in PIL and pipes to FFmpeg 9.0.2 (x264 CRF 17, BT.709, AAC 192k), then a two-pass loudnorm.
+
+**Deliverables:**
+
+| File | Duration | Format | Size |
+|---|---|---|---|
+| `cineink-hackathon-demo-1080p.mp4` | 196.4 s | 1920×1080 · 30 fps · H.264 yuv420p · AAC 48 kHz | 144.3 MB |
+| `cineink-social-teaser-1080p.mp4` | 69.6 s | 1920×1080 | 41.3 MB |
+| `cineink-social-vertical.mp4` | 51.7 s | 1080×1920 | 30.3 MB |
+| `cineink-live-evidence.mp4` | 176.5 s | 1920×1080 | 100.6 MB |
+
+The evidence reel contains:
+- the raw Wan2.2 clips at real speed, each with its logged GPU seconds (~620 s per 4 s clip);
+- the evidence log;
+- nvidia-smi output;
+- the benchmark;
+- the full flagship film, unedited.
+
+Supporting files:
+- `cineink-subtitles.srt` (42 cues)
+- `cineink-narration.wav` (stem)
+- `cineink-narration-script.md`
+- `cineink-thumbnail.jpg` (1280×720)
+- `cineink-poster.png` (1600×2400)
+- `cineink-video-production-manifest.json` (probe, SHA-256, loudness, QA frames, timeline, sources, honesty notes)
+
+**QA (`production/finalize.py`):**
+- PyAV/libavformat probe: all 4 MP4s are H.264 yuv420p 30 fps with AAC 48 kHz stereo.
+- Full FFmpeg decode: 0 errors.
+- Loudness: −16.1 to −17.1 LUFS, true peak ≤ −1.29 dBTP.
+- About 60 extracted frames inspected.
+
+**Fixed during QA:**
+- music too loud under the voice (re-ducked to about 15 dB below speech);
+- caption chunks cross-fading over each other;
+- translucent label pills;
+- plate footnote colliding with captions;
+- VRAM units (GB everywhere);
+- job count corrected to 228 from `evidence.json`.
+
+**Limitations:**
+- `ffprobe` is not installed, so PyAV was used instead.
+- No live GPU screen recording exists; the evidence reel says so on screen.
+- No 4K version: the source art is 832–1344 px.
+- The main cut is 3:16. X allows 2:20 for non-Premium accounts, so post the teaser there and the main cut on YouTube.
+- The second session's Vast bill was not recorded; the video shows $0.53 billed for session 1 and an estimated ≈ $0.76 total.
+- C: has 0 GB free, so the page file can't grow. Two parallel renders crashed: render one at a time.
+
 ## Prompt 10 — Production-readiness audit + GitHub (2026-11-29)
 Full report: **docs/GO_NO_GO.md**. Verdict: **GO**, pending deploy, post and form (human steps).
 - **Fixed:**

@@ -27,6 +27,15 @@ services/gpu/production/video-run.tgz
 services/gpu/production/video-run/*.mp4
 services/gpu/production/video-run/*.png
 services/gpu/production/review/
+# demo-video renders and intermediates (large; scripts, script .md and manifest stay tracked)
+artifacts/demo-video/*.mp4
+artifacts/demo-video/*.wav
+artifacts/demo-video/production/captures/
+artifacts/demo-video/production/cards/
+artifacts/demo-video/production/plates/
+artifacts/demo-video/production/audio/
+artifacts/demo-video/production/segments/
+artifacts/demo-video/production/frames/
 # local tooling
 .claude/settings.local.json
 apps/web/screenshots/

@@ -1,0 +1,55 @@
+1
+00:00:01,000 --> 00:00:04,445
+What if a story could become an entire visual production…
+
+2
+00:00:04,545 --> 00:00:07,176
+without losing the characters that make it yours?
+
+3
+00:00:07,426 --> 00:00:10,857
+This is CineInk. From imagination, to motion.
+
+4
+00:00:12,207 --> 00:00:17,791
+Every later panel uses the anchor as a visual reference, with SDXL and IP-Adapter,
+
+5
+00:00:17,831 --> 00:00:22,676
+so Nell and Perch stay themselves, from the beach to the lamp room.
+
+6
+00:00:23,326 --> 00:00:27,656
+OpenCLIP similarity to the anchor rose from 0.50 to 0.70,
+
+7
+00:00:27,696 --> 00:00:30,706
+and the reference won all six pairs.
+
+8
+00:00:31,356 --> 00:00:35,725
+Read it full screen, scroll it as a vertical webcomic on your phone,
+
+9
+00:00:35,765 --> 00:00:37,830
+or export a print-ready PDF.
+
+10
+00:00:43,231 --> 00:00:45,772
+A beam lances out across the cove.
+
+11
+00:00:47,430 --> 00:00:50,011
+Vast.ai did the heavy lifting.
+
+12
+00:00:50,051 --> 00:00:56,303
+Two temporary RTX 3090 sessions logged 117.9 minutes of active GPU work:
+
+13
+00:00:56,343 --> 00:01:02,273
+illustration, scoring, and seven living panels made with Wan 2.2.
+
+14
+00:01:02,873 --> 00:01:05,841
+CineInk. From imagination to motion.
