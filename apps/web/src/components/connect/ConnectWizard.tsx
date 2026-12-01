@@ -385,7 +385,7 @@ function SshSteps({
           <CommandBlock
             label="On the GPU machine · pinned release"
             lines={[
-              "git clone --branch gpu-connect-v0.2.0 --depth 1 https://github.com/Somtiee/CineInk.git",
+              "git clone --branch gpu-connect-v0.2.1 --depth 1 https://github.com/Somtiee/CineInk.git",
               "cd CineInk && git log -1 --format=%H   # compare with the release notes",
               "cd services/gpu && cp .env.example .env",
               "python3 -c \"import secrets;print(secrets.token_urlsafe(32))\"   # put in .env as CINEINK_WORKER_TOKEN",
