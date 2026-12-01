@@ -133,3 +133,24 @@ def test_origin_allowlist_validation(bad):
 def test_origin_allowlist_accepts_exact():
     assert validate_origin("https://cineink-git-feature-gpu-connect-somtiee.vercel.app") == "https://cineink-git-feature-gpu-connect-somtiee.vercel.app"
     assert validate_origin("http://localhost:3000/") == "http://localhost:3000"
+
+
+def test_expired_code_is_replaced_automatically():
+    now = [0.0]
+    shown = []
+    pm = PairingManager(announce=shown.append, clock=lambda: now[0])
+    first = pm.current_code
+    assert pm.rotate_if_expired() is False
+    now[0] += 301
+    assert pm.rotate_if_expired() is True
+    assert pm.current_code != first and shown[-1] == pm.current_code
+    tok, _ = pm.pair(pm.current_code, ORIGIN)  # the fresh code works without a failed attempt first
+    assert tok
+
+
+def test_pair_link_keeps_code_in_fragment():
+    from cineink_connect.__main__ import pair_link
+
+    link = pair_link("https://cineink.vercel.app", "ABCD-EFGH")
+    assert link == "https://cineink.vercel.app/connect#pair=ABCD-EFGH"
+    assert "?" not in link  # never a query string (that would reach the server)

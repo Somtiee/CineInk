@@ -185,3 +185,12 @@ describe("manual artwork upload checks", () => {
     expect(fitWithin(800, 600)).toEqual({ width: 800, height: 600 });
   });
 });
+
+describe("one-click pairing link", () => {
+  it("reads only a well-formed #pair= fragment", async () => {
+    const { readPairFragment } = await import("./pairLink");
+    expect(readPairFragment("#pair=ABCD-EFGH")).toBe("ABCD-EFGH");
+    expect(readPairFragment("#pair=abcdefgh")).toBe("ABCDEFGH");
+    for (const bad of ["", "#", "#pair=", "#pair=ABC", "#pair=ABCD-EFGH&x=1", "#pair=<script>", "?pair=ABCD-EFGH"]) expect(readPairFragment(bad)).toBeNull();
+  });
+});

@@ -23,7 +23,7 @@ test.describe.configure({ mode: "serial" });
 test.beforeAll(async () => {
   mkdirSync(OUT, { recursive: true });
   const home = mkdtempSync(path.join(tmpdir(), "cineink-connect-"));
-  proc = spawn(PY!, ["-u", "-m", "cineink_connect", "--port", "7865", "--allow-origin", ORIGIN, "--worker-providers", "mock"], {
+  proc = spawn(PY!, ["-u", "-m", "cineink_connect", "--no-browser", "--port", "7865", "--allow-origin", ORIGIN, "--worker-providers", "mock"], {
     cwd: path.join(ROOT, "services/connect"),
     env: { ...process.env, CINEINK_CONNECT_HOME: home, CINEINK_DATA_DIR: path.join(home, "data") },
   });

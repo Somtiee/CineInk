@@ -2,7 +2,7 @@
 
 *Your compute. Your creative freedom.*
 
-> **Post-showcase release (v0.2, released 2026-12-01, live at https://cineink.vercel.app/connect; worker tag `gpu-connect-v0.2.1`).** GPU Connect did **not** exist at the Vast.ai Fall 2026 Showcase cutoff. The submitted version is the git tag `showcase-submission-2026-11-29` (see `docs/SHOWCASE_ARCHIVE.md`).
+> **Post-showcase release (v0.2, released 2026-12-01, live at https://cineink.vercel.app/connect; worker tag `gpu-connect-v0.2.2`).** GPU Connect did **not** exist at the Vast.ai Fall 2026 Showcase cutoff. The submitted version is the git tag `showcase-submission-2026-11-29` (see `docs/SHOWCASE_ARCHIVE.md`).
 
 GPU Connect is **optional**. CineInk is a complete studio without a GPU. You can:
 - write a story and direct it in the browser;
@@ -68,7 +68,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `--worker-providers diffusers,openclip,kokoro,llm`: the default. Use `mock` to test without a GPU.
 - `doctor`: checks the NVIDIA driver, CUDA, PyTorch in the worker venv, FFmpeg, disk and OpenSSH.
 
-The companion prints an 8-character **pairing code**. Open **GPU Connect** in CineInk, choose an option and type the code.
+**Pairing is one click:** the companion opens your browser at `https://cineink.vercel.app/connect#pair=CODE` and the page pairs by itself. The code sits after `#`, so browsers never send it to any server; the page removes it from the address bar straight away.
+- If the browser doesn't open, the terminal shows the link and the 8-character code: click the link, or type the code in GPU Connect.
+- Codes last 5 minutes and work once. The companion prints a fresh code and link as soon as one expires.
+- Use `--no-browser` to skip opening the browser, and `--site <url>` to open a different allowed CineInk address.
 
 ### 2. Worker on a local NVIDIA PC
 Follow the existing worker setup (`docs/GPU_RUNBOOK.md`):
@@ -79,7 +82,7 @@ Then use **Managed** in the wizard.
 
 ### 3. Worker on Vast.ai or your own server (you run these, on that machine)
 ```bash
-git clone --branch gpu-connect-v0.2.1 --depth 1 https://github.com/Somtiee/CineInk.git
+git clone --branch gpu-connect-v0.2.2 --depth 1 https://github.com/Somtiee/CineInk.git
 cd CineInk && git log -1 --format=%H           # compare with the commit in the release notes
 cd services/gpu && cp .env.example .env          # set CINEINK_WORKER_TOKEN (32+ random chars)
 python3 -c "import secrets;print(secrets.token_urlsafe(32))"
@@ -95,7 +98,7 @@ CINEINK_PROVIDERS=diffusers,openclip,kokoro,llm .venv/bin/uvicorn app.main:app -
 
 **Notes:**
 - The worker binds to `127.0.0.1`, so only your tunnel reaches it.
-- Use the tag `gpu-connect-v0.2.1`. `git log -1 --format=%H` must match the SHA listed for it in `docs/RELEASE_NOTES_GPU_CONNECT.md`. (v0.2.0 shipped the installer with CRLF line endings, which breaks it on Linux.)
+- Use the tag `gpu-connect-v0.2.2`. `git log -1 --format=%H` must match the SHA listed for it in `docs/RELEASE_NOTES_GPU_CONNECT.md`. (v0.2.0 shipped `install_worker.sh` and v0.2.0–v0.2.1 shipped `.env.example` with CRLF line endings, which break them on Linux; fixed in v0.2.2, found during the live Vast.ai test.)
 - CineInk never runs anything on your server. There is no curl-to-shell and no remote installer: you run the pinned, reviewable script yourself.
 
 Then, in the wizard:

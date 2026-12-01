@@ -167,6 +167,24 @@ class PairingManager:
     def current_code(self) -> str:  # tests and the CLI only; never served over HTTP
         return self._code
 
+    def rotate_if_expired(self) -> bool:
+        """Show a fresh code as soon as the old one expires, so the terminal never shows a dead code."""
+        with self._lock:
+            expired = self._clock() > self._code_expires
+        if expired:
+            self.rotate()
+        return expired
+
+    def start_auto_rotate(self, interval_s: float = 5.0) -> threading.Thread:
+        def loop() -> None:
+            while True:
+                time.sleep(interval_s)
+                self.rotate_if_expired()
+
+        t = threading.Thread(target=loop, name="pairing-rotate", daemon=True)
+        t.start()
+        return t
+
     def pair(self, code: str, origin: str) -> tuple[str, Session]:
         now = self._clock()
         rotate = False

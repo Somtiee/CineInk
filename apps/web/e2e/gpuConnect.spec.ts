@@ -135,3 +135,26 @@ test.describe("wizard against a scripted companion (fixture)", () => {
     expect(calls).toContain("POST /v1/ssh/trust");
   });
 });
+
+test("one-click pairing link pairs automatically and removes the code from the address bar (fixture companion)", async ({ page }) => {
+  const paired: string[] = [];
+  await page.route(`${COMPANION}/**`, async (r) => {
+    const u = new URL(r.request().url());
+    const json = (b: unknown, status = 200) => r.fulfill({ status, contentType: "application/json", body: JSON.stringify(b) });
+    if (u.pathname === "/v1/pair") {
+      paired.push(JSON.parse(r.request().postData() ?? "{}").code);
+      return json({ token: "fixture_token_abcdefghijklmnop", sessionId: "s1", expiresAt: "x" });
+    }
+    if (u.pathname === "/v1/status")
+      return json({
+        companion: { version: "0.2.1", workerManaged: false },
+        session: { id: "s1", expiresAt: "x", maxJobs: 200, jobsUsed: 0, budgetUsd: null, hourlyUsd: null, estimatedSpendUsd: null, estimateNote: "n", completed: 0, failed: 0, cancelled: 0, active: 0 },
+        connection: null,
+      });
+    return json({ error: "not_found" }, 404);
+  });
+  await page.goto("/connect#pair=WXYZ-2345");
+  await expect(page.getByText("Paired with CINEINK Connect.")).toBeVisible();
+  expect(paired).toEqual(["WXYZ-2345"]);
+  expect(new URL(page.url()).hash).toBe("");
+});

@@ -43,7 +43,7 @@ export function ConnectWizard({ kind, onExit }: { kind: ConnectKind; onExit: () 
   const phase = useConnect((s) => s.phase);
   const status = useConnect((s) => s.status);
   const connected = useConnect((s) => s.connected);
-  const [step, setStep] = useState<Step>(phase === "idle" ? "companion" : "configure");
+  const [step, setStep] = useState<Step>(phase === "idle" ? "companion" : connected?.connection.state === "connected" ? "review" : "configure");
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<{ code: string; detail: string } | null>(null);
   const steps = STEPS[kind];
@@ -90,7 +90,11 @@ export function ConnectWizard({ kind, onExit }: { kind: ConnectKind; onExit: () 
 
       <div className="flex flex-col gap-5 p-5 sm:p-6">
         {step === "companion" && <CompanionStep busy={busy} onCheck={() => run("health", () => connectClient.health()).then((h) => h && setStep(phase === "idle" ? "pair" : "configure"))} />}
-        {step === "pair" && <PairStep busy={busy} onPair={(code) => run("pair", () => useConnect.getState().pairWith(code)).then(() => useConnect.getState().phase !== "idle" && setStep("configure"))} />}
+        {step === "pair" && <PairStep busy={busy} onPair={(code) => run("pair", () => useConnect.getState().pairWith(code)).then(() => {
+                const st = useConnect.getState();
+                if (st.phase === "idle") return;
+                setStep(st.connected?.connection.state === "connected" ? "review" : "configure");
+              })} />}
         {step === "configure" && kind === "local" && (
           <LocalStep
             busy={busy}
@@ -152,7 +156,7 @@ function CompanionStep({ busy, onCheck }: { busy: string | null; onCheck: () => 
           <strong>CINEINK Connect</strong> is a small companion that runs on <em>your</em> computer. It keeps your SSH keys and worker token on this device and links this tab to your GPU over{" "}
           <span className="font-mono text-xs">127.0.0.1</span> only.
         </p>
-        <p className="text-muted">Start it in a terminal, then check. Your browser may ask to allow access to devices on your local network: choose Allow. CineInk never asks you to turn off browser security.</p>
+        <p className="text-muted">Start it in a terminal: it opens this page for you and pairs in one click. Or start it, then check here. Your browser may ask to allow access to devices on your local network: choose Allow. CineInk never asks you to turn off browser security.</p>
         <button className="btn-primary self-start" onClick={onCheck} disabled={!!busy}>
           {busy === "health" ? <Loader2 size={14} className="animate-spin" /> : <Plug size={14} />} Check for CINEINK Connect
         </button>
@@ -385,7 +389,7 @@ function SshSteps({
           <CommandBlock
             label="On the GPU machine · pinned release"
             lines={[
-              "git clone --branch gpu-connect-v0.2.1 --depth 1 https://github.com/Somtiee/CineInk.git",
+              "git clone --branch gpu-connect-v0.2.2 --depth 1 https://github.com/Somtiee/CineInk.git",
               "cd CineInk && git log -1 --format=%H   # compare with the release notes",
               "cd services/gpu && cp .env.example .env",
               "python3 -c \"import secrets;print(secrets.token_urlsafe(32))\"   # put in .env as CINEINK_WORKER_TOKEN",

@@ -101,7 +101,7 @@ def _wait(url, headers=None, tries=80):
 
 def test_companion_process_start_and_stop():
     port = _free_port()
-    p = subprocess.Popen([sys.executable, "-m", "cineink_connect", "--port", str(port), "--worker-providers", "mock"], cwd=ROOT,
+    p = subprocess.Popen([sys.executable, "-m", "cineink_connect", "--no-browser", "--port", str(port), "--worker-providers", "mock"], cwd=ROOT,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         r = _wait(f"http://127.0.0.1:{port}/health", {"origin": ORIGIN})
@@ -126,7 +126,7 @@ def test_managed_local_worker_real_processes(tmp_path):
     """Real companion process + real managed worker process (mock providers): pair, connect, render, import, disconnect."""
     port = _free_port()
     env = {**os.environ, "CINEINK_CONNECT_HOME": str(tmp_path), "CINEINK_DATA_DIR": str(tmp_path / "data")}
-    p = subprocess.Popen([sys.executable, "-u", "-m", "cineink_connect", "--port", str(port), "--worker-dir", str(GPU), "--worker-python", _worker_python(),
+    p = subprocess.Popen([sys.executable, "-u", "-m", "cineink_connect", "--no-browser", "--port", str(port), "--worker-dir", str(GPU), "--worker-python", _worker_python(),
                           "--worker-providers", "mock"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         code = None
@@ -172,7 +172,7 @@ def test_managed_worker_exits_when_companion_is_killed(tmp_path):
     before = _worker_processes()
     port = _free_port()
     env = {**os.environ, "CINEINK_CONNECT_HOME": str(tmp_path), "CINEINK_DATA_DIR": str(tmp_path / "data")}
-    p = subprocess.Popen([sys.executable, "-u", "-m", "cineink_connect", "--port", str(port), "--worker-dir", str(GPU), "--worker-python", _worker_python(),
+    p = subprocess.Popen([sys.executable, "-u", "-m", "cineink_connect", "--no-browser", "--port", str(port), "--worker-dir", str(GPU), "--worker-python", _worker_python(),
                           "--worker-providers", "mock"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     code = next(line.split("Pairing code:")[1].split()[0] for line in p.stdout if "Pairing code:" in line)
     base = f"http://127.0.0.1:{port}"

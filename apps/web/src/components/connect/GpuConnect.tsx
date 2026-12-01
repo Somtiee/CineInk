@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight, Cloud, Cpu, Feather, Lock, Server } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ConnectError } from "@/lib/connect/client";
+import { readPairFragment } from "@/lib/connect/pairLink";
 import { isConnected, primaryGpu, useConnect } from "@/lib/connect/store";
 import { ConnectWizard, type ConnectKind } from "./ConnectWizard";
 import { GpuDashboard } from "./GpuDashboard";
-import { DOCS, DocLink, StatusDot } from "./parts";
+import { DOCS, DocLink, ErrorCallout, StatusDot } from "./parts";
 
 const OPTIONS: {
   kind: ConnectKind;
@@ -103,6 +105,29 @@ export function GpuConnect() {
   const gpuName = useConnect((s) => primaryGpu(s.connected?.system));
   const notice = useConnect((s) => s.notice);
   const [wizard, setWizard] = useState<ConnectKind | null>(null);
+  const [autoPair, setAutoPair] = useState<{ state: "pairing" | "paired" | "failed"; error?: { code: string; detail: string } } | null>(null);
+
+  // One-click pairing link from CINEINK Connect (#pair=CODE). Remove the code from the address bar first.
+  useEffect(() => {
+    const code = readPairFragment(window.location.hash);
+    if (!code) return;
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    let cancelled = false;
+    (async () => {
+      if (cancelled) return;
+      setAutoPair({ state: "pairing" });
+      try {
+        await useConnect.getState().pairWith(code);
+        if (!cancelled) setAutoPair({ state: "paired" });
+      } catch (e) {
+        const err = e instanceof ConnectError ? { code: e.code, detail: e.detail } : { code: "error", detail: (e as Error).message };
+        if (!cancelled) setAutoPair({ state: "failed", error: err });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const showDashboard = connected && wizard === null;
 
   return (
@@ -142,6 +167,26 @@ export function GpuConnect() {
         </div>
       </header>
 
+      {autoPair?.state === "pairing" && (
+        <p role="status" className="rounded-lg border border-line bg-raised p-4 text-sm">
+          Pairing this tab with CINEINK Connect…
+        </p>
+      )}
+      {autoPair?.state === "paired" && !showDashboard && !wizard && (
+        <p role="status" className="rounded-lg border border-sage/50 bg-raised p-4 text-sm">
+          <strong>Paired with CINEINK Connect.</strong> Now choose where your GPU is: this computer, a Vast.ai instance, or your own server.
+        </p>
+      )}
+      {autoPair?.state === "failed" && autoPair.error && (
+        <ErrorCallout
+          error={
+            autoPair.error.code === "pairing_expired" || autoPair.error.code === "pairing_failed"
+              ? { ...autoPair.error, detail: "That pairing link has expired or was already used. Open the newest link printed in the CINEINK Connect window, or type its code." }
+              : autoPair.error
+          }
+          onDismiss={() => setAutoPair(null)}
+        />
+      )}
       {notice && !showDashboard && (
         <p role="status" className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-gold/50 bg-gold-fill/10 p-4 text-sm">
           <span>{notice}</span>

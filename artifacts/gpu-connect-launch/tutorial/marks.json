@@ -1,0 +1,54 @@
+[
+  {
+    "name": "intro",
+    "t": 7.976
+  },
+  {
+    "name": "start",
+    "t": 10.203
+  },
+  {
+    "name": "pair",
+    "t": 12.277
+  },
+  {
+    "name": "details",
+    "t": 13.72
+  },
+  {
+    "name": "hostkey",
+    "t": 17.506
+  },
+  {
+    "name": "connecting",
+    "t": 24.033
+  },
+  {
+    "name": "connected",
+    "t": 51.058
+  },
+  {
+    "name": "dashboard",
+    "t": 53.664
+  },
+  {
+    "name": "studio",
+    "t": 57.265
+  },
+  {
+    "name": "rendering",
+    "t": 59.99
+  },
+  {
+    "name": "rendered",
+    "t": 76.811
+  },
+  {
+    "name": "outro",
+    "t": 80.319
+  },
+  {
+    "name": "end",
+    "t": 82.733
+  }
+]

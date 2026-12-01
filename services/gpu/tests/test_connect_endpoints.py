@@ -50,3 +50,14 @@ def test_upload_rejects_non_images(tmp_path):
         assert c.post("/v1/assets/upload", json={"dataUrl": bad}).status_code == 422, bad
     big = data_url(size=(4200, 8))
     assert c.post("/v1/assets/upload", json={"dataUrl": big}).status_code == 422
+
+
+def test_crlf_env_values_are_stripped(monkeypatch, tmp_path):
+    """A .env copied from a Windows checkout puts '\r' on every value; the worker must not care."""
+    monkeypatch.setenv("CINEINK_SDXL_MODEL", "stabilityai/stable-diffusion-xl-base-1.0\r")
+    monkeypatch.setenv("CINEINK_PROVIDERS", "mock\r")
+    monkeypatch.setenv("CINEINK_BUDGET_USD", "1.0\r")
+    monkeypatch.setenv("CINEINK_WORKER_TOKEN", "t" * 40 + "\r")
+    s = Settings(data_dir=tmp_path)
+    assert s.sdxl_model == "stabilityai/stable-diffusion-xl-base-1.0"
+    assert s.providers == "mock" and s.budget_usd == 1.0 and s.token == "t" * 40
