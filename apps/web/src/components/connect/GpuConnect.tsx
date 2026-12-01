@@ -19,13 +19,15 @@ const OPTIONS: {
   title: string;
   body: string;
   meta: string;
+  comingSoon?: boolean;
 }[] = [
   {
     kind: "local",
     icon: <Cpu size={20} />,
     title: "Connect a local GPU",
-    body: "Run the CINEINK worker on your own NVIDIA computer. Nothing to rent.",
-    meta: "NVIDIA · CUDA · Windows or Linux",
+    body: "Use the NVIDIA GPU in your own computer, with the same one-link flow as Vast.ai.",
+    meta: "NVIDIA · CUDA",
+    comingSoon: true,
   },
   {
     kind: "direct",
@@ -38,8 +40,9 @@ const OPTIONS: {
     kind: "custom",
     icon: <Server size={20} />,
     title: "Connect a custom GPU server",
-    body: "Any Linux machine you control that runs the CINEINK worker, over SSH.",
-    meta: "SSH · host-key verified",
+    body: "Any Linux GPU machine you control, with the same one-link flow as Vast.ai.",
+    meta: "Linux · NVIDIA",
+    comingSoon: true,
   },
 ];
 
@@ -109,6 +112,7 @@ export function GpuConnect() {
   const gpuName = useConnect((s) => primaryGpu(s.connected?.system));
   const notice = useConnect((s) => s.notice);
   const [wizard, setWizard] = useState<Choice | null>(null);
+  const [soon, setSoon] = useState<string | null>(null);
   const [workerLink, setWorkerLink] = useState<{ worker: string; key: string } | null>(null);
   const [autoPair, setAutoPair] = useState<{ state: "pairing" | "paired" | "failed"; error?: { code: string; detail: string } } | null>(null);
 
@@ -242,8 +246,9 @@ export function GpuConnect() {
           {OPTIONS.map((o) => (
             <button
               key={o.kind}
-              onClick={() => setWizard(o.kind)}
-              className="card group flex flex-col gap-3 p-5 text-left transition hover:border-gold"
+              onClick={() => (o.comingSoon ? setSoon(o.title) : setWizard(o.kind))}
+              aria-describedby={o.comingSoon ? "coming-soon-note" : undefined}
+              className={`card group flex flex-col gap-3 p-5 text-left transition ${o.comingSoon ? "opacity-75 hover:border-line" : "hover:border-gold"}`}
             >
               <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-gold">
                 {o.icon}
@@ -254,17 +259,35 @@ export function GpuConnect() {
                 <span className="font-mono uppercase tracking-wider text-muted">
                   {o.meta}
                 </span>
-                <span className="inline-flex items-center gap-1 font-medium text-gold">
-                  Set up{" "}
-                  <ArrowRight
-                    size={14}
-                    className="transition group-hover:translate-x-0.5"
-                  />
-                </span>
+                {o.comingSoon ? (
+                  <span className="rounded-full border border-gold/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gold">Coming soon</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 font-medium text-gold">
+                    Set up{" "}
+                    <ArrowRight
+                      size={14}
+                      className="transition group-hover:translate-x-0.5"
+                    />
+                  </span>
+                )}
               </span>
             </button>
           ))}
         </section>
+      )}
+      {!showDashboard && !wizard && !workerLink && soon && (
+        <p id="coming-soon-note" role="status" className="-mt-6 flex flex-wrap items-start justify-between gap-3 rounded-lg border border-gold/50 bg-gold-fill/10 p-4 text-sm">
+          <span>
+            <strong>{soon}: coming soon.</strong> It will use the same simple flow as Vast.ai (run one command, click the link) in a future update. Today you can connect a{" "}
+            <button className="text-gold underline-offset-2 hover:underline" onClick={() => (setSoon(null), setWizard("direct"))}>
+              Vast.ai GPU
+            </button>{" "}
+            or keep creating without a GPU.
+          </span>
+          <button className="text-xs text-muted hover:text-fg" onClick={() => setSoon(null)}>
+            Dismiss
+          </button>
+        </p>
       )}
 
       {!wizard && (

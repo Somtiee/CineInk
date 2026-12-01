@@ -13,6 +13,11 @@ GPU Connect is **optional**. CineInk is a complete studio without a GPU. You can
 
 GPU Connect adds model-based generation on a GPU **you** own or rent. CineInk's owner never pays for it and cannot see it.
 
+> **Status (2026-12-01):**
+> - **Vast.ai via Direct HTTPS** is live.
+> - **Local GPU and custom server** show as *Coming soon* in the app; they'll get the same one-link flow in a later update.
+> - The companion/SSH path described below still works from **Connect a Vast.ai GPU → Advanced**.
+
 ## Two ways to connect
 | | **Direct HTTPS** (recommended for Vast.ai and other cloud GPUs) | **CINEINK Connect companion** (local GPUs, advanced SSH) |
 |---|---|---|

@@ -18,6 +18,9 @@ let proc: ChildProcess | null = null;
 let latestCode = "";
 
 test.skip(!PY, "services/gpu/.venv not found");
+// The local-GPU option is "coming soon" in the UI (it will move to the one-link flow); this managed-worker
+// walkthrough is kept for when it ships. Re-enable by removing the next line.
+test.skip(true, "Local GPU option is coming soon in the UI");
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {

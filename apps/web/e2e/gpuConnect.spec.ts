@@ -25,7 +25,8 @@ test("GPU Connect is optional: 'Continue without a GPU' leads straight to projec
 test("missing companion is explained, not a dead button", async ({ page }) => {
   await page.route(`${COMPANION}/**`, (r) => r.abort("connectionrefused"));
   await page.goto("/connect");
-  await page.getByRole("button", { name: /Connect a local GPU/ }).click();
+  await page.getByRole("button", { name: /Connect a Vast.ai GPU/ }).click();
+  await page.getByRole("button", { name: /Advanced: connect over SSH/ }).click();
   await page.getByRole("button", { name: /Check for CINEINK Connect/ }).click();
   await expect(page.locator("main").getByRole("alert")).toContainText("CINEINK Connect isn’t running");
   await expect(page.getByText("python -m cineink_connect").first()).toBeVisible();
@@ -159,4 +160,17 @@ test("one-click pairing link pairs automatically and removes the code from the a
   await expect(page.getByText("Paired with CINEINK Connect.")).toBeVisible();
   expect(paired).toEqual(["WXYZ-2345"]);
   expect(new URL(page.url()).hash).toBe("");
+});
+
+test("local GPU and custom server are clearly 'coming soon', never dead buttons", async ({ page }) => {
+  await page.goto("/connect");
+  for (const name of [/Connect a local GPU/, /Connect a custom GPU server/]) {
+    const card = page.getByRole("button", { name });
+    await expect(card).toContainText("Coming soon");
+    await card.click();
+    await expect(page.locator("#coming-soon-note")).toContainText("coming soon");
+    await expect(page.getByRole("heading", { name: /Connect a GPU in this computer|Connect your own GPU server/ })).toHaveCount(0);
+  }
+  await page.locator("#coming-soon-note").getByRole("button", { name: "Vast.ai GPU" }).click();
+  await expect(page.getByRole("heading", { name: "Connect your Vast.ai GPU" })).toBeVisible();
 });
