@@ -56,6 +56,8 @@ The screenshots in `artifacts/gpu-connect-launch/` are labelled where they show 
 - **Main Vast.ai path:** rent, run one command on the instance, click the link. Nothing to install on your PC, and it works in any modern browser, because nothing touches localhost.
 - **Under the hood:** the worker sits behind a pinned, checksum-verified `cloudflared` quick tunnel. The key travels in the link fragment, the page always confirms before connecting, and the worker allows only the CineInk origin.
 - **Companion/SSH:** kept as the Advanced path, and still the way to use a local GPU.
+- **Live test, Direct HTTPS (2026-12-01): passed.** The owner rented 2× RTX 3090 on Vast.ai and ran the two documented commands in the instance's web terminal. The release clone matched `bfc2475`. The printed link connected from the owner's own Chrome 136, the same browser that had crashed on the localhost companion path. The dashboard showed "2× NVIDIA GeForce RTX 3090", and a real SDXL render took 8.4 s on the GPU. Evidence is in `artifacts/gpu-connect-launch/vast-direct-test/`.
+- **Tutorial video (re-recorded for this flow):** `artifacts/gpu-connect-launch/cineink-gpu-connect-tutorial-1080p.mp4` (30 s). The worker address is masked on screen and the key never appears.
 - **Tests:**
   - unit tests for link parsing, the direct backend and TS/Python capability parity;
   - browser tests against a real cross-origin worker process: connect, render, disconnect, plus CORS refusal and wrong-key refusal.
