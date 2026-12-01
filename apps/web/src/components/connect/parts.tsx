@@ -58,10 +58,10 @@ export function StatusDot({ tone }: { tone: "ok" | "warn" | "bad" | "idle" }) {
 
 export const DOCS = {
   repo: "https://github.com/Somtiee/CineInk",
-  guide: "https://github.com/Somtiee/CineInk/blob/feature/gpu-connect/docs/GPU_CONNECT.md",
-  security: "https://github.com/Somtiee/CineInk/blob/feature/gpu-connect/docs/GPU_CONNECT_SECURITY.md",
-  compat: "https://github.com/Somtiee/CineInk/blob/feature/gpu-connect/docs/GPU_CONNECT_COMPATIBILITY.md",
-  troubleshooting: "https://github.com/Somtiee/CineInk/blob/feature/gpu-connect/docs/GPU_CONNECT_TROUBLESHOOTING.md",
+  guide: "https://github.com/Somtiee/CineInk/blob/main/docs/GPU_CONNECT.md",
+  security: "https://github.com/Somtiee/CineInk/blob/main/docs/GPU_CONNECT_SECURITY.md",
+  compat: "https://github.com/Somtiee/CineInk/blob/main/docs/GPU_CONNECT_COMPATIBILITY.md",
+  troubleshooting: "https://github.com/Somtiee/CineInk/blob/main/docs/GPU_CONNECT_TROUBLESHOOTING.md",
   vastDocs: "https://docs.vast.ai/",
   vastConsole: "https://cloud.vast.ai/",
   vastPricing: "https://vast.ai/pricing",

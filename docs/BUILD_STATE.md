@@ -1,6 +1,6 @@
 # Build state
 
-_Last updated: 2026-11-30 (Prompt 12 — **GPU Connect** post-showcase preview on `feature/gpu-connect`; showcase build frozen at tag `showcase-submission-2026-11-29`). Earlier: 2026-11-29 (Prompt 10 — **audit GO**, README + submission kit, GitHub push; Prompt 9c — **living panels DONE**: 7 Wan2.2 clips in the flagship films, 83.9 active GPU-min this session, 117.9 total across Prompts 7 and 9c). Prompts 1–6 = foundation, brand, dashboard, Story Director, Character DNA / Art Director, publishing._
+_Last updated: 2026-11-30 (Prompt 12 — **GPU Connect** released 2026-12-01 (merged to `main`, live at /connect, tag `gpu-connect-v0.2.0`); showcase build frozen at tag `showcase-submission-2026-11-29`). Earlier: 2026-11-29 (Prompt 10 — **audit GO**, README + submission kit, GitHub push; Prompt 9c — **living panels DONE**: 7 Wan2.2 clips in the flagship films, 83.9 active GPU-min this session, 117.9 total across Prompts 7 and 9c). Prompts 1–6 = foundation, brand, dashboard, Story Director, Character DNA / Art Director, publishing._
 
 _Prompt 9 — **Motion Studio + Export Studio DONE**: comic PDF, webcomic, 1080p and vertical narrated MP4s rendered locally with FFmpeg and validated. See the Prompt 9 section._
 
@@ -337,7 +337,7 @@ The Storyboard inspector queues renders and shows the same compiled preview.
 **Not part of the showcase entry.**
 - The submitted build is tagged `showcase-submission-2026-11-29` → `c5e7b88` (docs/SHOWCASE_ARCHIVE.md, which also records SHA-256 checksums of the films, evidence and demo-video renders).
 - The demo-video scripts and metadata that were uncommitted are now committed on this branch (`82b4917`).
-- Nothing is merged, pushed or deployed.
+- **Released 2026-12-01:** the owner approved; fast-forward merge to `main` (`123f807`); production redeployed and checked (all pages 200, `/api/live` 503); tagged `gpu-connect-v0.2.0`.
 
 **Built:**
 - **`services/connect`**, the CINEINK Connect companion (Python/FastAPI, loopback only):
@@ -378,12 +378,9 @@ The Storyboard inspector queues renders and shows the same compiled preview.
 
 **Screenshots:** `artifacts/gpu-connect-launch/01–05*.png` and `06-launch-graphic-1920x1080.png`. 03 and 04 show a mock worker and are labelled on the image.
 
-**Next (needs owner approval):**
-1. Push the branch, which creates the Vercel preview.
-2. Test from the preview with `--allow-origin <preview>`.
-3. Optional, billed: a Vast test that the owner rents.
-4. Tag `gpu-connect-v0.2.0`.
-5. Merge.
+**Next:**
+1. Live GPU test on an RTX 3090 that the owner rents on Vast.ai (owner-approved, ≤ $1 of the owner's credit). Results go in this section.
+2. Re-run the two long on-device media e2e specs; their last run was lost to a shell restart.
 
 ## Prompt 11 — Hackathon demo video (2026-11-29/30, automated)
 Output is in `artifacts/demo-video/`. The scripts in `artifacts/demo-video/production/` are tracked; the renders and intermediates are gitignored.

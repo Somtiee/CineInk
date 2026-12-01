@@ -2,7 +2,7 @@
 
 *Your compute. Your creative freedom.*
 
-> **Post-showcase release (v0.2, branch `feature/gpu-connect`, started 2026-11-30).** GPU Connect did **not** exist at the Vast.ai Fall 2026 Showcase cutoff. The submitted version is the git tag `showcase-submission-2026-11-29` (see `docs/SHOWCASE_ARCHIVE.md`).
+> **Post-showcase release (v0.2, released 2026-12-01, live at https://cineink.vercel.app/connect; worker tag `gpu-connect-v0.2.0` → `123f807`).** GPU Connect did **not** exist at the Vast.ai Fall 2026 Showcase cutoff. The submitted version is the git tag `showcase-submission-2026-11-29` (see `docs/SHOWCASE_ARCHIVE.md`).
 
 GPU Connect is **optional**. CineInk is a complete studio without a GPU. You can:
 - write a story and direct it in the browser;
@@ -95,7 +95,7 @@ CINEINK_PROVIDERS=diffusers,openclip,kokoro,llm .venv/bin/uvicorn app.main:app -
 
 **Notes:**
 - The worker binds to `127.0.0.1`, so only your tunnel reaches it.
-- The tag `gpu-connect-v0.2.0` is created **when this release is published**. Until then, use `--branch feature/gpu-connect`.
+- The tag `gpu-connect-v0.2.0` points at commit `123f807`. `git log -1 --format=%H` must print `123f807…` (the full SHA is in the release notes).
 - CineInk never runs anything on your server. There is no curl-to-shell and no remote installer: you run the pinned, reviewable script yourself.
 
 Then, in the wizard:

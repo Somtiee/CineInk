@@ -1,8 +1,10 @@
-# CINEINK v0.2: GPU Connect (post-showcase preview)
+# CINEINK v0.2: GPU Connect (post-showcase release)
 
 *Your compute. Your creative freedom.*
 
-**Status:** preview on branch `feature/gpu-connect`. Not merged, not deployed to production. This release comes after the Vast.ai Fall 2026 Showcase. The showcase entry is unchanged at tag `showcase-submission-2026-11-29` and at https://cineink.vercel.app.
+**Status:** released on 2026-12-01. Merged to `main` and live at https://cineink.vercel.app/connect. The worker release tag is `gpu-connect-v0.2.0` → commit `123f807`; wizard users compare against that SHA.
+
+This release comes **after** the Vast.ai Fall 2026 Showcase and is not part of the entry. The submitted build is preserved at tag `showcase-submission-2026-11-29` (`c5e7b88`).
 
 ## New
 - **GPU Connect** (`/connect`, in the main navigation):
@@ -53,9 +55,8 @@ Exact results are in `docs/BUILD_STATE.md`.
 
 The screenshots in `artifacts/gpu-connect-launch/` are labelled where they show a mock worker.
 
-## Release checklist (needs owner approval)
-1. Review the branch and push it, which creates a Vercel **preview** deployment.
-2. Start the companion with `--allow-origin <preview URL>` and test the preview in Chrome with a local GPU, if available.
-3. Optional and billed: a short Vast.ai test, rented by the owner. GPU Connect itself never rents.
-4. Tag `gpu-connect-v0.2.0` and record its commit SHA here. Wizard users compare against that SHA.
-5. Merge to `main` only with approval. A merge redeploys https://cineink.vercel.app.
+## Release history
+- **2026-11-30:** branch `feature/gpu-connect` pushed; Vercel preview built.
+- **2026-12-01:** merged to `main` with the owner's approval (fast-forward to `123f807`); production redeployed. Checked on production: every page returns 200, `/connect` serves the onboarding, and the operator live proxy still returns 503.
+- **2026-12-01:** tagged `gpu-connect-v0.2.0` → `123f807`.
+- **Live GPU test:** a Vast.ai RTX 3090 test, rented by the owner, is pending. Results will be added here.

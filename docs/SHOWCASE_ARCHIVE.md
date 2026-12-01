@@ -5,9 +5,9 @@ The Vast Fall 2026 Showcase entry closed **Sun Nov 29 2026, 11:59 PM PT**.
 **The submitted version:**
 - **Git tag:** `showcase-submission-2026-11-29` → commit `c5e7b88` (2026-11-29 21:34 +0100, which is 12:34 PT, before the cutoff).
 - **Deployment:** https://cineink.vercel.app (Vercel production, branch `main`).
-- **Do not move the tag.** Do not merge post-showcase work into `main` without the owner's approval: a push to `main` redeploys production.
+- **Do not move the tag.** A push to `main` redeploys production, so merges need the owner's approval.
 
-**Post-showcase work** happens on `feature/gpu-connect`, which contains **CINEINK GPU Connect**. It did **not** exist at the cutoff and must not be presented as part of the entry.
+**Post-showcase work:** **CINEINK GPU Connect** was built on `feature/gpu-connect` and merged to `main` on 2026-12-01 with the owner's approval, so production now includes it (tag `gpu-connect-v0.2.0`). It did **not** exist at the cutoff and must not be presented as part of the entry. To see the site exactly as submitted, check out tag `showcase-submission-2026-11-29`.
 
 ## Evidence and media checksums (SHA-256, recorded 2026-11-30)
 The demo video files were rendered on 2026-11-29/30 by the automated demo-video job (`docs/BUILD_STATE.md`, Prompt 11). Untracked renders are listed so they can be checked later.
