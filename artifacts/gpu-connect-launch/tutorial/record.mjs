@@ -52,24 +52,18 @@ const pause = (ms) => page.waitForTimeout(ms);
 
 try {
   await page.addInitScript(() => localStorage.setItem("cineink-theme", "dark"));
-  await page.goto(`${SITE}/connect`, { waitUntil: "networkidle" });
+  // What `python -m cineink_connect` opens on the user's machine: the one-click pairing link.
+  await page.goto(`${SITE}/connect#pair=${code}`, { waitUntil: "networkidle" });
   mark("intro");
-  await caption("", "GPU Connect · bring your own Vast.ai GPU to CineInk");
-  await pause(2200);
+  await caption(1, "Start CINEINK Connect: it opens CineInk and pairs in one click");
+  await page.getByText("Paired with CINEINK Connect.").waitFor({ timeout: 20000 });
+  await pause(2600);
 
   mark("start");
+  await caption(2, "Choose Vast.ai");
   await page.getByRole("button", { name: /Connect a Vast.ai GPU/ }).click();
-  await caption(1, "Run CINEINK Connect on your PC, then check");
-  await pause(1600);
-  await page.getByRole("button", { name: /Check for CINEINK Connect/ }).click();
-  await page.getByLabel("Pairing code").waitFor();
-
-  mark("pair");
-  await caption(2, "Pair with the code shown in the companion");
-  await page.getByLabel("Pairing code").pressSequentially(code, { delay: 70 });
-  await pause(400);
-  await page.getByRole("button", { name: /Pair this tab/ }).click();
   await page.getByLabel(/Paste the SSH command/).waitFor();
+  await pause(600);
 
   mark("details");
   await caption(3, "Paste your instance's SSH command + worker token");
@@ -83,7 +77,7 @@ try {
   await page.getByRole("button", { name: /Next: verify the host/ }).click();
 
   mark("hostkey");
-  await caption(4, "Verify the host key, then trust it");
+  await caption(4, "Check the host key matches your instance");
   await page.getByRole("button", { name: /Read the host key/ }).click();
   await page.getByText(/I compared the selected fingerprint/).waitFor({ timeout: 30000 });
   await pause(1800);
@@ -92,15 +86,15 @@ try {
   await page.getByRole("button", { name: /Trust this key and connect/ }).click();
 
   mark("connecting");
-  await caption(5, "Secure SSH tunnel + authenticated health check");
+  await caption(5, "Encrypted SSH tunnel + authenticated health check");
   await page.getByText(/Connected and verified/).waitFor({ timeout: 90000 });
   mark("connected");
-  await caption(5, "Connected: features your GPU can really run switch on");
+  await caption(5, "Connected: only what your GPU can run switches on");
   await pause(2600);
 
   mark("dashboard");
   await page.getByRole("button", { name: /Open the GPU dashboard/ }).click();
-  await caption(6, "Live telemetry from your RTX 3090 Ti");
+  await caption(6, "Live stats from your RTX 3090 Ti");
   await page.getByRole("heading", { name: "Hardware" }).scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -90));
   await pause(3000);
@@ -108,7 +102,7 @@ try {
   mark("studio");
   await page.locator('nav[aria-label="Main"] a[href="/studio"]').click();
   await page.getByRole("button", { name: "Storyboard", exact: true }).first().click();
-  await caption(7, "Create: every render now runs on YOUR GPU");
+  await caption(7, "Create: renders now run on YOUR GPU");
   await pause(900);
   await page.getByRole("button", { name: /Queue GPU render/ }).click();
   await pause(700);
@@ -119,11 +113,11 @@ try {
   const img = page.locator('main img[src^="data:image"]').first();
   await img.scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 120);
-  await caption(7, "Real SDXL panel · rendered on your rented RTX 3090 Ti");
+  await caption(7, "Real SDXL panel, rendered on the rented RTX 3090 Ti");
   await pause(3200);
 
   mark("outro");
-  await caption("", "cineink.vercel.app/connect · optional, your GPU, your bill");
+  await caption("", "cineink.vercel.app/connect · GPU optional · your GPU, your bill");
   await pause(2400);
   mark("end");
 } finally {

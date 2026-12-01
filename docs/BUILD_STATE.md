@@ -378,9 +378,22 @@ The Storyboard inspector queues renders and shows the same compiled preview.
 
 **Screenshots:** `artifacts/gpu-connect-launch/01–05*.png` and `06-launch-graphic-1920x1080.png`. 03 and 04 show a mock worker and are labelled on the image.
 
-**Next:**
-1. Live GPU test on an RTX 3090 that the owner rents on Vast.ai (owner-approved, ≤ $1 of the owner's credit). Results go in this section.
-2. Re-run the two long on-device media e2e specs; their last run was lost to a shell restart.
+**Live GPU test (2026-12-01): PASSED.**
+- **Setup:** the owner rented an RTX 3090 Ti on Vast.ai.
+- **Path:** worker from the pinned tag, companion on Windows, then SSH tunnel with a verified host key, authenticated health check and live telemetry. The owner's real Chrome paired from the public site.
+- **Jobs:** 5 GPU jobs, 0 failed, 49.3 s of GPU time. SDXL takes about 9 s per 1344×768 panel. Details in `docs/RELEASE_NOTES_GPU_CONNECT.md` and `artifacts/gpu-connect-launch/vast-live-test/`.
+- **Bugs found and fixed:** CRLF in `install_worker.sh` (v0.2.1) and CRLF in `.env.example` (v0.2.2). v0.2.2 also adds one-click pairing.
+
+**Tests (v0.2.2):**
+- companion pytest: 114 passed
+- worker pytest: 66 passed, 1 skipped
+- vitest connect suite: 15 passed
+- Playwright GPU Connect desktop: 8 passed
+- on-device media e2e: MP4 export passed (785 s CPU encode); Kokoro skipped on this machine
+
+**Deliverables:**
+- tutorial video: `artifacts/gpu-connect-launch/cineink-gpu-connect-tutorial-1080p.mp4`
+- X post: `docs/X_POST_GPU_CONNECT.md`
 
 ## Prompt 11 — Hackathon demo video (2026-11-29/30, automated)
 Output is in `artifacts/demo-video/`. The scripts in `artifacts/demo-video/production/` are tracked; the renders and intermediates are gitignored.
