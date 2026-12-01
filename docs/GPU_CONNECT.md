@@ -13,6 +13,39 @@ GPU Connect is **optional**. CineInk is a complete studio without a GPU. You can
 
 GPU Connect adds model-based generation on a GPU **you** own or rent. CineInk's owner never pays for it and cannot see it.
 
+## Two ways to connect
+| | **Direct HTTPS** (recommended for Vast.ai and other cloud GPUs) | **CINEINK Connect companion** (local GPUs, advanced SSH) |
+|---|---|---|
+| On your PC | Nothing to install | The companion (Python), plus OpenSSH for remote machines |
+| Browser support | Any modern browser: it's a normal HTTPS request | Needs the browser to reach `127.0.0.1` (Chrome asks for local-network access; Safari may block it) |
+| How the browser reaches the GPU | `https://<random>.trycloudflare.com` → worker on `127.0.0.1` on the instance | `127.0.0.1:7865` companion → SSH tunnel → worker |
+| What you do | Run one command on the instance, click the link it prints | Start the companion, pair, enter SSH details, verify the host key |
+
+### Direct HTTPS, in 3 steps
+1. Rent a GPU on your own Vast.ai account: 16 GB+ VRAM (24 GB for everything), a PyTorch/CUDA image and 40 GB of disk.
+2. In the instance's terminal:
+   ```bash
+   git clone --branch gpu-connect-v0.3.0 --depth 1 https://github.com/Somtiee/CineInk.git
+   bash CineInk/services/gpu/vast/onstart.sh
+   ```
+   This runs `install_worker.sh` (pinned packages), then `start_direct.sh`. That script:
+   - starts the worker on `127.0.0.1:8000`;
+   - downloads `cloudflared` 2026.11.2 and **checks its SHA-256** before running it;
+   - opens a quick tunnel and checks `/health` through it;
+   - prints `https://cineink.vercel.app/connect#worker=<tunnel>&key=<key>`.
+3. Open that link. CineInk asks you to confirm the worker address, then connects only after the authenticated health check passes.
+
+**Stopping:**
+- `bash CineInk/services/gpu/scripts/stop_direct.sh` stops the worker and the tunnel, and the link stops working.
+- A new start gives a new address and link.
+- **Destroy the instance in the Vast.ai console to stop billing.**
+
+**As a Vast.ai template:** paste `services/gpu/vast/onstart.sh` into a template's on-start script, so the link appears in the instance log and in `/root/CINEINK_CONNECT_LINK.txt`.
+
+**Treat the link like a password.** Anyone with it can use your GPU while the worker runs.
+
+**About quick tunnels:** they're free and need no account, but Cloudflare intends them for testing and light use. For heavier use, put the worker behind your own named tunnel or domain, and set `CINEINK_SITE` and the CORS origin accordingly.
+
 ## What runs where
 
 | Where | What | What it holds |

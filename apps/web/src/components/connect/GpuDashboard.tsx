@@ -2,7 +2,7 @@
 import { Activity, Clock, Cpu, HardDrive, Loader2, RefreshCw, Square, TriangleAlert, Unplug } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ConnectError, type JobInfo } from "@/lib/connect/client";
-import { connectClient, useConnect } from "@/lib/connect/store";
+import { activeClient, useConnect } from "@/lib/connect/store";
 import { useRenderQueue } from "@/lib/renderQueue";
 import { FeatureList } from "./FeatureList";
 import { DOCS, DocLink, ErrorCallout, StatusDot } from "./parts";
@@ -33,6 +33,7 @@ export function GpuDashboard({ onReconnect }: { onReconnect: () => void }) {
   const connected = useConnect((s) => s.connected);
   const status = useConnect((s) => s.status);
   const storeErr = useConnect((s) => s.error);
+  const via = useConnect((s) => s.via);
   const [history, setHistory] = useState<JobInfo[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<{ code: string; detail: string } | null>(null);
@@ -47,7 +48,7 @@ export function GpuDashboard({ onReconnect }: { onReconnect: () => void }) {
     await st.refresh();
     await st.refreshTelemetry();
     setMeasuredAt(new Date().toLocaleTimeString());
-    connectClient
+    activeClient()
       .history()
       .then((h) => setHistory(h.jobs))
       .catch(() => undefined);
@@ -80,7 +81,7 @@ export function GpuDashboard({ onReconnect }: { onReconnect: () => void }) {
   const sys = connected.system;
   const g = sys?.gpus ?? [];
   const g0 = g[0];
-  const cloud = c.kind === "vast" || c.kind === "custom";
+  const cloud = c.kind === "vast" || c.kind === "custom" || c.kind === "direct";
   const sess = status?.session;
   const tone = c.state === "connected" ? "ok" : c.state === "interrupted" ? "bad" : "warn";
 
@@ -108,7 +109,7 @@ export function GpuDashboard({ onReconnect }: { onReconnect: () => void }) {
             title={c.state !== "connected" ? "Not connected" : "Stops the running job at its next step (SDXL: next denoising step)"}
             onClick={() =>
               act("cancel", async () => {
-                const r = await connectClient.cancel();
+                const r = await activeClient().cancel();
                 setNote(r.cancelling ? "Cancelling the running job." : "No job was running.");
               })
             }
@@ -260,9 +261,11 @@ export function GpuDashboard({ onReconnect }: { onReconnect: () => void }) {
 
       <p className="text-xs text-muted">
         <button className="text-gold underline-offset-2 hover:underline" onClick={() => act("unpair", () => useConnect.getState().unpair())}>
-          Unpair this tab
+          {via === "direct" ? "Forget this worker" : "Unpair this tab"}
         </button>{" "}
-        ends this browser session&apos;s access to CINEINK Connect. To end every session, stop the companion (Ctrl+C).
+        {via === "direct"
+          ? "removes the worker key from this tab. To retire the link everywhere, run stop_direct.sh on the instance."
+          : "ends this browser session's access to CINEINK Connect. To end every session, stop the companion (Ctrl+C)."}
       </p>
     </div>
   );
@@ -280,7 +283,7 @@ function UsageCard({ queued, running, workerRunning }: { queued: number; running
       onSubmit={async (e) => {
         e.preventDefault();
         try {
-          await connectClient.setLimits({ maxJobs: num(f.maxJobs), hourlyUsd: num(f.hourlyUsd), budgetUsd: num(f.budgetUsd) });
+          await activeClient().setLimits({ maxJobs: num(f.maxJobs), hourlyUsd: num(f.hourlyUsd), budgetUsd: num(f.budgetUsd) });
           await useConnect.getState().refresh();
           setForm(null);
           setMsg("Saved for this session.");

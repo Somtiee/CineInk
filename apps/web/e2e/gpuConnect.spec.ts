@@ -40,6 +40,7 @@ test("browser local-network permission denied is reported as such", async ({ pag
   await page.route(`${COMPANION}/**`, (r) => r.abort("accessdenied"));
   await page.goto("/connect");
   await page.getByRole("button", { name: /Connect a Vast.ai GPU/ }).click();
+  await page.getByRole("button", { name: /Advanced: connect over SSH/ }).click();
   await page.getByRole("button", { name: /Check for CINEINK Connect/ }).click();
   await expect(page.locator("main").getByRole("alert")).toContainText("blocked local network access");
 });
@@ -101,6 +102,7 @@ test.describe("wizard against a scripted companion (fixture)", () => {
     });
     await page.goto("/connect");
     await page.getByRole("button", { name: /Connect a Vast.ai GPU/ }).click();
+  await page.getByRole("button", { name: /Advanced: connect over SSH/ }).click();
     await page.getByRole("button", { name: /Check for CINEINK Connect/ }).click();
     await page.getByLabel("Pairing code").fill("ABCD-EFGH");
     await page.getByRole("button", { name: /Pair this tab/ }).click();

@@ -11,7 +11,13 @@
  */
 import { z } from "zod";
 import { EvidenceEntrySchema, type AssetRef } from "../contracts";
-import type { ConnectClient, Feature } from "../connect/client";
+import type { Feature } from "../connect/client";
+
+/** What the provider needs from a backend: the companion client or a Direct HTTPS worker. */
+export interface WorkerBackend {
+  base: string;
+  raw(path: string, init?: { method?: string; body?: unknown }): Promise<Response>;
+}
 import { createDemoProvider } from "./demo";
 import { createRemoteProvider } from "./remote";
 import type { Availability, StudioProvider } from "./types";
@@ -27,7 +33,7 @@ export function blobToDataUrl(b: Blob): Promise<string> {
 
 const FEATURE_FOR = { image: "sdxl-illustration", consistency: "openclip-consistency", story: "story-llm", voice: "kokoro-voice", motionExport: "motion-mp4" } as const;
 
-export function createConnectProvider(client: ConnectClient, features: Record<string, Feature>, gpuLabel: string | null): StudioProvider {
+export function createConnectProvider(client: WorkerBackend, features: Record<string, Feature>, gpuLabel: string | null): StudioProvider {
   const base = `${client.base}/v1/worker`;
   const authed: typeof fetch = async (input, init) => {
     const url = String(input);

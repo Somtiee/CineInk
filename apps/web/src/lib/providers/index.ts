@@ -1,5 +1,5 @@
 import { ModeSchema, type Mode } from "../contracts";
-import { connectClient, featureMap, isConnected, primaryGpu, useConnect } from "../connect/store";
+import { activeClient, featureMap, isConnected, primaryGpu, useConnect } from "../connect/store";
 import { createConnectProvider } from "./connect";
 import { createDemoProvider } from "./demo";
 import { createRemoteProvider } from "./remote";
@@ -23,7 +23,7 @@ export function getProvider(mode: Mode = configuredMode()): StudioProvider {
   const c = useConnect.getState();
   if (c.connected && isConnected(c)) {
     if (connectCache?.generation !== c.generation) {
-      connectCache = { generation: c.generation, provider: createConnectProvider(connectClient, featureMap(c.connected.features), primaryGpu(c.connected.system)) };
+      connectCache = { generation: c.generation, provider: createConnectProvider(activeClient(), featureMap(c.connected.features), primaryGpu(c.connected.system)) };
     }
     return connectCache.provider;
   }

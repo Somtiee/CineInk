@@ -6,11 +6,15 @@ import { ConnectError } from "@/lib/connect/client";
 import { readPairFragment } from "@/lib/connect/pairLink";
 import { isConnected, primaryGpu, useConnect } from "@/lib/connect/store";
 import { ConnectWizard, type ConnectKind } from "./ConnectWizard";
+import { DirectLinkConfirm, DirectSetup } from "./DirectSetup";
+import { readWorkerFragment } from "@/lib/connect/direct";
+
+type Choice = ConnectKind | "direct";
 import { GpuDashboard } from "./GpuDashboard";
 import { DOCS, DocLink, ErrorCallout, StatusDot } from "./parts";
 
 const OPTIONS: {
-  kind: ConnectKind;
+  kind: Choice;
   icon: React.ReactNode;
   title: string;
   body: string;
@@ -24,11 +28,11 @@ const OPTIONS: {
     meta: "NVIDIA · CUDA · Windows or Linux",
   },
   {
-    kind: "vast",
+    kind: "direct",
     icon: <Cloud size={20} />,
     title: "Connect a Vast.ai GPU",
-    body: "Use an instance you rent yourself on your own Vast.ai account, through an SSH tunnel.",
-    meta: "Your account · your billing",
+    body: "Rent a GPU on your own Vast.ai account, run one command on it, click the link it prints. Nothing to install on your PC.",
+    meta: "3 steps · your billing",
   },
   {
     kind: "custom",
@@ -104,11 +108,19 @@ export function GpuConnect() {
   const companion = useConnect((s) => s.status?.companion.version);
   const gpuName = useConnect((s) => primaryGpu(s.connected?.system));
   const notice = useConnect((s) => s.notice);
-  const [wizard, setWizard] = useState<ConnectKind | null>(null);
+  const [wizard, setWizard] = useState<Choice | null>(null);
+  const [workerLink, setWorkerLink] = useState<{ worker: string; key: string } | null>(null);
   const [autoPair, setAutoPair] = useState<{ state: "pairing" | "paired" | "failed"; error?: { code: string; detail: string } } | null>(null);
 
   // One-click pairing link from CINEINK Connect (#pair=CODE). Remove the code from the address bar first.
   useEffect(() => {
+    // Direct HTTPS Connect link (#worker=…&key=…): strip it from the address bar, then ask before connecting.
+    const direct = readWorkerFragment(window.location.hash);
+    if (direct) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      void Promise.resolve().then(() => setWorkerLink(direct));
+      return;
+    }
     const code = readPairFragment(window.location.hash);
     if (!code) return;
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -195,10 +207,12 @@ export function GpuConnect() {
           </button>
         </p>
       )}
-      {showDashboard && <GpuDashboard onReconnect={() => setWizard("local")} />}
-      {wizard && <ConnectWizard kind={wizard} onExit={() => setWizard(null)} />}
+      {showDashboard && <GpuDashboard onReconnect={() => setWizard(useConnect.getState().via === "direct" ? "direct" : "local")} />}
+      {workerLink && !connected && <DirectLinkConfirm worker={workerLink.worker} workerKey={workerLink.key} onDone={() => setWorkerLink(null)} />}
+      {wizard === "direct" && <DirectSetup onExit={() => setWizard(null)} onAdvanced={() => setWizard("vast")} />}
+      {wizard && wizard !== "direct" && <ConnectWizard kind={wizard} onExit={() => setWizard(null)} />}
 
-      {!showDashboard && !wizard && (
+      {!showDashboard && !wizard && !workerLink && (
         <section
           aria-label="Choose how to continue"
           className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"

@@ -48,7 +48,7 @@ export const SystemSchema = z
 export type WorkerSystem = z.infer<typeof SystemSchema>;
 
 export const ConnectionSchema = z.object({
-  kind: z.enum(["local-managed", "local-attach", "vast", "custom"]),
+  kind: z.enum(["local-managed", "local-attach", "vast", "custom", "direct"]),
   label: z.string(),
   state: z.enum(["verifying", "connected", "interrupted"]),
   host: z.string().nullable().optional(),
@@ -147,6 +147,8 @@ export const ERROR_HELP: Record<string, { title: string; fix: string }> = {
   timeout: { title: "The worker took too long", fix: "Try fewer steps or a smaller size, or check the worker's load." },
   already_connected: { title: "Already connected", fix: "Disconnect first." },
   confirmation_required: { title: "Confirmation needed", fix: "Tick the confirmation box." },
+  worker_unreachable: { title: "Can’t reach your worker", fix: "The address changes every time start_direct.sh starts: use the newest Connect link, and check the instance is running in the Vast console." },
+  invalid_link: { title: "That Connect link isn’t valid", fix: "Copy the whole link printed by start_direct.sh (it starts with https://cineink.vercel.app/connect#worker=)." },
 };
 
 export class ConnectError extends Error {

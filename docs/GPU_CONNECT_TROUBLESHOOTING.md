@@ -18,6 +18,9 @@ Every error shows a code at the bottom of the message, and the codes below match
 | `ssh_unavailable` | OpenSSH isn't installed. | Windows: Settings → Optional features → OpenSSH Client. Linux: install `openssh-client`. |
 | `network_failure` | DNS, refused connection or timeout. | Check the address and port, and that the instance is **running** in the provider console. |
 | `connection_interrupted` | The tunnel or worker dropped, during or between jobs. | The job is marked failed. Check the instance, then use **Reconnect**. Imported artwork is kept. |
+| `worker_unreachable` | Direct HTTPS: the worker's address didn't answer, or the worker doesn't allow this site (CORS). | Use the **newest** link: the address changes every time `start_direct.sh` starts. Check the instance is running, and on the instance run `curl localhost:8000/health` and `tail CineInk/services/gpu/data/tunnel.log`. If you use a different CineInk address, start with `CINEINK_SITE=https://that-address bash scripts/start_direct.sh`. |
+| `invalid_link` | The pasted Connect link is incomplete. | Copy the whole line that starts with `https://cineink.vercel.app/connect#worker=`. |
+| Chrome crashes (`STATUS_ACCESS_VIOLATION`) on the companion path | Seen on an out-of-date Chrome. | Update Chrome, or use **Direct HTTPS**, which doesn't touch localhost. |
 | `invalid_config` | A field failed validation. | Hosts are plain names or IPs; users are Unix names; key files must be inside `~/.ssh`. |
 | `session_limit` | This pairing reached its generation limit. | Raise *Max jobs* in GPU Connect → Usage & limits, or pair again. |
 | `budget_reached` | Your **estimated** usage reached the budget you set. | CineInk stops sending jobs. **Your provider keeps billing** until you stop the instance. |

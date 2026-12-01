@@ -95,6 +95,31 @@
 - **Parent watchdog**: a managed worker exits within about 3 s if the companion is killed. *Test:* `test_managed_worker_exits_when_companion_is_killed`.
 - **No billing actions**: there is no purchasing, renewal, auto-billing, instance start/stop or destruction anywhere in the code.
 
+## Direct HTTPS mode (v0.3)
+**How it works:**
+- The browser calls the user's worker at a public HTTPS address (a Cloudflare quick tunnel).
+- The worker still binds `127.0.0.1`; only the tunnel exposes it.
+- No CineInk server is involved, and no localhost access is needed.
+
+**Controls:**
+- **Authentication.** Every route except `/health` requires the worker key: 256 random bits from `secrets.token_urlsafe(32)`, compared in constant time. `start_direct.sh` refuses to run with `CINEINK_ALLOW_NO_AUTH=1`.
+- **CORS.** `start_direct.sh` sets `CINEINK_CORS_ORIGINS` to exactly `CINEINK_SITE` (default `https://cineink.vercel.app`). Other sites' pages can't read responses, and CORS is not treated as authentication. *E2E test:* "a worker that doesn't allow this site is refused".
+- **The key in the link.**
+  - It's carried in the URL **fragment**, which browsers never send to servers.
+  - The page strips it from the address bar before doing anything.
+  - It's held only in the tab's memory and sent only to that worker, never to `/health`.
+  - *Unit test:* "key never sent to /health".
+- **No auto-connect.** A Connect link always shows a confirmation naming the worker host. This stops a link from someone else silently pointing a user's Studio, prompts and references at *their* worker. *E2E test:* "Connect link: confirm…".
+- **Link validation.** Links are https only (plain http only for localhost development), with no path, credentials or extra parameters, and a strong key (32–128 URL-safe characters). *Unit tests:* "Connect link parsing".
+- **Supply chain.** `cloudflared` is pinned to release 2026.11.2 and verified against the SHA-256 published with the GitHub release before it runs. There's no curl-to-shell.
+- **Limits.**
+  - Per-tab generation limits and estimated budgets are enforced in the browser, so a modified client could skip them.
+  - The **worker's own** limits still apply: `CINEINK_BUDGET_USD`, the hourly job limit, concurrency, the job timeout, cancel and the kill switch.
+- **Residual risk.**
+  - The worker is reachable from the internet while the tunnel runs. Anyone who learns the link can use the GPU until `stop_direct.sh` runs or the instance is destroyed.
+  - Quick-tunnel hostnames are random but not secret once shared.
+  - `/health` is public and reveals only that a CINEINK worker exists.
+
 ## Known limitations
 - The companion runs as your OS user. Other processes running as **your user** can read its memory, or the `known_hosts` file. This is normal for local tools and outside the threat model.
 - Any local process can reach `127.0.0.1:7865`, but without a pairing code (printed only in the terminal) it can't get a session.

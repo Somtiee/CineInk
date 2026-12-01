@@ -52,6 +52,14 @@ Exact results are in `docs/BUILD_STATE.md`.
 
 The screenshots in `artifacts/gpu-connect-launch/` are labelled where they show a mock worker.
 
+## v0.3.0: Direct HTTPS (2026-12-01)
+- **Main Vast.ai path:** rent, run one command on the instance, click the link. Nothing to install on your PC, and it works in any modern browser, because nothing touches localhost.
+- **Under the hood:** the worker sits behind a pinned, checksum-verified `cloudflared` quick tunnel. The key travels in the link fragment, the page always confirms before connecting, and the worker allows only the CineInk origin.
+- **Companion/SSH:** kept as the Advanced path, and still the way to use a local GPU.
+- **Tests:**
+  - unit tests for link parsing, the direct backend and TS/Python capability parity;
+  - browser tests against a real cross-origin worker process: connect, render, disconnect, plus CORS refusal and wrong-key refusal.
+
 ## Release history
 - **2026-11-30:** branch `feature/gpu-connect` pushed; Vercel preview built.
 - **2026-12-01:** merged to `main` with the owner's approval (fast-forward to `123f807`); production redeployed. Checked on production: every page returns 200, `/connect` serves the onboarding, and the operator live proxy still returns 503.
@@ -65,7 +73,8 @@ The screenshots in `artifacts/gpu-connect-launch/` are labelled where they show 
   - **Rental:** about 62 minutes in total. Cost is within the owner's $1 test budget; the exact amount is on the owner's Vast bill.
   - **Bugs it found, fixed:**
     - v0.2.1: `install_worker.sh` had CRLF line endings, which broke bash on Linux.
-    - v0.2.2: `.env.example` also had CRLF line endings, which put `` into every value. The worker config now strips it too.
+    - v0.2.2: `.env.example` also had CRLF line endings, which put `
+` into every value. The worker config now strips it too.
 - **2026-12-01: v0.2.2.**
   - One-click pairing: the companion opens `/connect#pair=CODE`; the fragment never reaches any server, and the page strips it from the address bar.
   - Codes refresh automatically when they expire.
