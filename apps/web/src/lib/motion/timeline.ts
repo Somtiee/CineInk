@@ -252,15 +252,33 @@ export function buildMotionTimeline(sp: Screenplay, track: VoiceTrack | null, op
   };
 }
 
+/** Credit for the panel art, from each panel's provenance: never claims more (or less) than what was used. */
+export function illustrationCredit(arts: { source: string; provider: string; model?: string | null; gpu?: string | null }[], totalPanels: number): string {
+  const parts: string[] = [];
+  const live = arts.filter((a) => a.source === "gpu-live");
+  if (live.length) {
+    const gpus = [...new Set(live.map((a) => a.gpu).filter(Boolean))].join(" / ") || "your GPU";
+    const ip = live.some((a) => /IP-Adapter/i.test(a.model ?? ""));
+    parts.push(`SDXL${ip ? " + IP-Adapter" : ""} on ${gpus} via GPU Connect · human-reviewed`);
+  }
+  if (arts.some((a) => a.source === "gpu-cached")) parts.push("SDXL + IP-Adapter on a Vast.ai RTX 3090 · pre-rendered, human-reviewed");
+  if (arts.some((a) => a.provider === "user-upload")) parts.push("Artwork uploaded by the creator");
+  if (arts.some((a) => a.source === "mock")) parts.push("Mock provider (not AI)");
+  const procedural = totalPanels - arts.filter((a) => a.source !== "procedural").length;
+  if (procedural > 0) parts.push("Procedural draft frames (not AI)");
+  return parts.join(" · ") || "Procedural draft frames (not AI)";
+}
+
 function creditsFor(sp: Screenplay, track: VoiceTrack | null): { role: string; name: string }[] {
   const cast = sp.characters.map((c) => c.name).join(" · ");
-  const cached = sp.scenes.some((s) => s.panels.some((p) => p.art?.provenance.source === "gpu-cached"));
+  const arts = sp.scenes.flatMap((s) => s.panels.map((p) => p.art?.provenance)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const illustration = illustrationCredit(arts, sp.scenes.reduce((n, s) => n + s.panels.length, 0));
   const clipModel = Object.values(FLAGSHIP_CLIPS)[0]?.model;
   const hasClips = Boolean(clipModel) && sp.scenes.some((s) => s.panels.some((p) => panelClipKey(p.id) && FLAGSHIP_CLIPS[panelClipKey(p.id)!]));
   return [
     { role: "An original story", name: sp.title },
     { role: "Characters", name: cast },
-    { role: "Illustration", name: cached ? "SDXL + IP-Adapter on a Vast.ai RTX 3090 · pre-rendered, human-reviewed" : "Procedural draft frames (not AI)" },
+    { role: "Illustration", name: illustration },
     { role: "Voices", name: track ? `${track.synthesis.model} on ${track.synthesis.device.toUpperCase()} · synthetic voices` : "None" },
     { role: "Ambience & music", name: track ? "Original, code-synthesised" : "None" },
     ...(hasClips ? [{ role: "Living panels", name: `${clipModel!.split("/").pop()} image-to-video on the rented GPU · pre-rendered, human-reviewed` }] : []),

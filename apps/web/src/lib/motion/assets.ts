@@ -12,6 +12,11 @@ import { FLAGSHIP_CLIPS, panelClipKey } from "./clips";
 import { loadImage, type FrameAssets } from "./draw";
 import type { Aspect } from "./timeline";
 
+/** True for the bundled flagship production (its panel ids carry the flagship project id). */
+export function isFlagship(sp: Screenplay): boolean {
+  return sp.scenes.some((s) => s.panels.some((p) => p.id.startsWith("proj-the-last-lighthouse-")));
+}
+
 export function shotImageUrl(sp: Screenplay, panelId: string, aspect: Aspect): { url: string; source: string; width: number | null; height: number | null } {
   for (const scene of sp.scenes) {
     const panel = scene.panels.find((p) => p.id === panelId);
@@ -32,10 +37,14 @@ export async function loadFrameAssets(sp: Screenplay, aspect: Aspect): Promise<F
   const imgs = await Promise.all(ids.map((id) => loadImage(shotImageUrl(sp, id, aspect).url)));
   const images = new Map<string, HTMLImageElement>();
   ids.forEach((id, i) => imgs[i] && images.set(id, imgs[i]!));
-  const firstArt = sp.scenes[0]?.panels[0]?.art?.url ?? null;
+  const arts = sp.scenes.flatMap((s) => s.panels.map((p) => p.art?.url)).filter((u): u is string => Boolean(u));
+  const firstArt = arts[0] ?? null;
+  const lastArt = arts.at(-1) ?? firstArt;
+  // The bundled cover and credits plate belong to the flagship; any other project uses its own art.
+  const flagship = isFlagship(sp);
   const [cover, creditsPlate] = await Promise.all([
-    loadImage(cachedAsset("cover:front")?.url ?? firstArt),
-    loadImage(cachedAsset("env:env-lighthouse-exterior")?.url ?? firstArt),
+    loadImage((flagship ? cachedAsset("cover:front")?.url : null) ?? firstArt),
+    loadImage((flagship ? cachedAsset("env:env-lighthouse-exterior")?.url : null) ?? lastArt),
   ]);
   return { images, cover, creditsPlate, clips: clipsFor(sp, aspect), clipFrames: new Map() };
 }

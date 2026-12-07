@@ -55,7 +55,7 @@ echo "== Opening the HTTPS tunnel"
 setsid nohup bin/cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" > data/tunnel.log 2>&1 < /dev/null &
 echo $! > data/tunnel.pid
 URL=""
-for _ in $(seq 1 60); do
+for _ in $(seq 1 180); do   # a new quick-tunnel hostname can take 1–3 minutes to start resolving
   URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' data/tunnel.log | head -1 || true)
   [[ -n "$URL" ]] && curl -sf --max-time 5 "$URL/health" >/dev/null && break
   sleep 1
